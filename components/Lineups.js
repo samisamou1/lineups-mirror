@@ -1,31 +1,65 @@
 "use client";
 
-import lineups from "@/lib/data/lineup";
 import slugify from "slugify";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import {Fragment} from "react";
+import { useState, useEffect } from "react";
 import Notice from "@/components/ui/Notice";
 import LineupList from "@/components/list/LineupList";
 
 export default function Lineups({ agent, mapName }) {
-    const agentNameSlug = slugify(agent.displayName, { lower: true });
-    const mapNameSlug = slugify(mapName, { lower: true });
 
-    const allLineups = lineups[mapNameSlug]?.[agentNameSlug] || [];
+    const [lineupsData, setLineupsData] = useState(null);
+    const [error, setError] = useState(null);
+
+
+    const agentSlug  = slugify(agent.displayName, { lower: true });
+    const mapSlug = slugify(mapName, { lower: true });
+
+
+    useEffect(() => {
+        fetch("/api/lineups")
+            .then((res) => {
+                if (!res.ok) throw new Error("Impossible de charger les lineups");
+                return res.json();
+            })
+            .then((data) => setLineupsData(data))
+            .catch((err) => {
+                console.error(err);
+                setError(err);
+            });
+    }, []);
+
+    if (error) {
+        return (
+            <Notice type="error">
+                <span>Erreur de chargement des lineups : {error.message}</span>
+            </Notice>
+        );
+    }
+
+    if (!lineupsData) {
+        return (
+            <Notice type="info">
+                <span>Chargement des lineups…</span>
+            </Notice>
+        );
+    }
+
+
+    const allLineups = lineupsData[mapSlug]?.[agentSlug] || [];
 
     if (allLineups.length === 0) {
         return (
-            <Fragment>
                 <Notice type="warning">
                   <span className="font-medium text-gray-950 dark:text-white">
                     Aucune lineup trouvée pour {agent.displayName}
                   </span>
                 </Notice>
-            </Fragment>
             );
     }
 
     const availableSides = [...new Set(allLineups.map((lineup) => lineup.side))];
+    const sides = ["all", ...availableSides];
 
     const sideLabels = {
         all: "Tout",
@@ -33,8 +67,6 @@ export default function Lineups({ agent, mapName }) {
         defense: "Défense",
         postplant: "Post-plant"
     };
-
-    const sides = ["all", ...availableSides];
 
     return (
         <div className="space-y-6">
@@ -56,13 +88,13 @@ export default function Lineups({ agent, mapName }) {
                 </div>
 
                 {sides.map((side) => {
-                    const filteredLineups = side === "all"
+                    const filtered = side === "all"
                         ? allLineups
-                        : allLineups.filter((lineup) => lineup.side === side);
+                        : allLineups.filter((l) => l.side === side);
 
                     return (
                         <TabsContent key={side} value={side} className="space-y-20">
-                            {filteredLineups.map((lineup, index) => (
+                            {filtered.map((lineup, index) => (
                                 <LineupList key={index} lineup={lineup} />
                             ))}
                         </TabsContent>

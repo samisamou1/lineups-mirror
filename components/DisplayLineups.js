@@ -1,12 +1,11 @@
 "use client";
 import { useState } from "react";
 
-export default function DisplayLineups({ lineup, reveal = false, shouldPlay }) {
+export default function DisplayLineups({ lineup, shouldPlay }) {
     const [isLoading, setIsLoading] = useState(true);
     const [hasError, setHasError] = useState(false);
 
-    // Choix de la source : lineup.video ou lineup.reveal
-    const sourceUrl = reveal ? lineup.reveal : lineup.video;
+    const sourceUrl = lineup.video
 
     // Extraction de l'ID YouTube
     let videoId = "";
@@ -26,9 +25,7 @@ export default function DisplayLineups({ lineup, reveal = false, shouldPlay }) {
                 <div className="absolute inset-0 flex items-center justify-center text-white">
                     {hasError
                         ? "Erreur de chargement"
-                        : reveal
-                            ? "Reveal non disponible"
-                            : "Vidéo non disponible"}
+                        : "Vidéo non disponible"}
                 </div>
             )}
 
