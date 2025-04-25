@@ -4,7 +4,7 @@ export async function GET() {
     try {
         const upstream = await fetch(
             "https://games.samisamou.fr/lineups/lineup.json",
-            { next: { revalidate: 3600 } }
+            { next: { revalidate: 500 } }
         );
         if (!upstream.ok) {
             return NextResponse.json(
