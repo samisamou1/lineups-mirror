@@ -1,34 +1,50 @@
 "use client";
 
-import slugify from "slugify";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { useState, useEffect } from "react";
 import Notice from "@/components/ui/Notice";
 import LineupList from "@/components/list/LineupList";
+import useLineups from "@/components/hooks/useLineups";
+import { useMemo, useState } from "react";
+import {
+    Select,
+    SelectTrigger,
+    SelectValue,
+    SelectContent,
+    SelectItem,
+} from "@/components/ui/select";
 
 export default function Lineups({ agent, mapName }) {
+    const { allLineups, loading, error } = useLineups(
+        agent.displayName,
+        mapName
+    );
 
-    const [lineupsData, setLineupsData] = useState(null);
-    const [error, setError] = useState(null);
+    // États de filtre
+    const [selectedSide, setSelectedSide]       = useState("Tout");
+    const [selectedAbility, setSelectedAbility] = useState("Tout");
 
+    // Calcul des options dynamiques
+    const sides = useMemo(() => {
+        const base = selectedAbility === "Tout"
+            ? allLineups
+            : allLineups.filter((l) => l.ability === selectedAbility);
+        return ["Tout", ...new Set(base.map((l) => l.side))];
+    }, [allLineups, selectedAbility]);
 
-    const agentSlug  = slugify(agent.displayName, { lower: true });
-    const mapSlug = slugify(mapName, { lower: true });
+    const abilities = useMemo(() => {
+        const base = selectedSide === "Tout"
+            ? allLineups
+            : allLineups.filter((l) => l.side === selectedSide);
+        return ["Tout", ...new Set(base.map((l) => l.ability))];
+    }, [allLineups, selectedSide]);
 
-
-    useEffect(() => {
-        fetch("/api/lineups")
-            .then((res) => {
-                if (!res.ok) throw new Error("Impossible de charger les lineups");
-                return res.json();
-            })
-            .then((data) => setLineupsData(data))
-            .catch((err) => {
-                console.error(err);
-                setError(err);
-            });
-    }, []);
-
+    // États de chargement / erreur / vide
+    if (loading) {
+        return (
+            <Notice type="info">
+                <span>Chargement des lineups…</span>
+            </Notice>
+        );
+    }
     if (error) {
         return (
             <Notice type="error">
@@ -36,71 +52,87 @@ export default function Lineups({ agent, mapName }) {
             </Notice>
         );
     }
-
-    if (!lineupsData) {
+    if (allLineups.length === 0) {
         return (
-            <Notice type="info">
-                <span>Chargement des lineups…</span>
+            <Notice type="warning">
+        <span>
+          Aucune lineup trouvée pour {agent.displayName} sur {mapName}
+        </span>
             </Notice>
         );
     }
 
-
-    const allLineups = lineupsData[mapSlug]?.[agentSlug] || [];
-
-    if (allLineups.length === 0) {
-        return (
-                <Notice type="warning">
-                  <span className="font-medium text-gray-950 dark:text-white">
-                    Aucune lineup trouvée pour {agent.displayName}
-                  </span>
-                </Notice>
-            );
-    }
-
-    const availableSides = [...new Set(allLineups.map((lineup) => lineup.side))];
-    const sides = ["all", ...availableSides];
-
-    const sideLabels = {
-        all: "Tout",
-        attack: "Attaque",
-        defense: "Défense",
-        postplant: "Post-plant"
-    };
+    // Filtrage combiné
+    const filtered = allLineups
+        .filter((l) => selectedSide === "Tout" || l.side === selectedSide)
+        .filter((l) => selectedAbility === "Tout" || l.ability === selectedAbility);
 
     return (
         <div className="space-y-6">
             <Notice type="info">
-                <span className="font-medium text-gray-950 dark:text-white">
-                    Lineups de {agent.displayName} sur {mapName}
-                  </span>
+        <span className="font-medium">
+          Lineups de {agent.displayName} sur {mapName}
+        </span>
             </Notice>
 
-            <Tabs defaultValue="all" className="w-full">
-                <div className="text-center">
-                    <TabsList className="mb-6">
-                        {sides.map((side) => (
-                            <TabsTrigger key={side} value={side}>
-                                {sideLabels[side] || side}
-                            </TabsTrigger>
-                        ))}
-                    </TabsList>
+            {/* --- FILTRES --- */}
+            <div className="flex flex-wrap justify-center gap-6">
+                {/* Filtre Côté */}
+                <div className="flex flex-col">
+                    <label className="text-sm font-medium mb-1">Côté</label>
+                    <Select
+                        value={selectedSide}
+                        onValueChange={(v) => setSelectedSide(v)}
+                    >
+                        <SelectTrigger className="w-32">
+                            <SelectValue placeholder="Tout" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            {sides.map((side) => (
+                                <SelectItem key={side} value={side}>
+                                    {side === "Tout"
+                                        ? "Tout"
+                                        : side.charAt(0).toUpperCase() + side.slice(1)}
+                                </SelectItem>
+                            ))}
+                        </SelectContent>
+                    </Select>
                 </div>
 
-                {sides.map((side) => {
-                    const filtered = side === "all"
-                        ? allLineups
-                        : allLineups.filter((l) => l.side === side);
-
-                    return (
-                        <TabsContent key={side} value={side} className="space-y-20">
-                            {filtered.map((lineup, index) => (
-                                <LineupList key={index} lineup={lineup} />
+                {/* Filtre Ability */}
+                <div className="flex flex-col">
+                    <label className="text-sm font-medium mb-1">Ability</label>
+                    <Select
+                        value={selectedAbility}
+                        onValueChange={(v) => setSelectedAbility(v)}
+                    >
+                        <SelectTrigger className="w-32">
+                            <SelectValue placeholder="Tout" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            {abilities.map((ab) => (
+                                <SelectItem key={ab} value={ab}>
+                                    {ab === "Tout" ? "Tout" : ab}
+                                </SelectItem>
                             ))}
-                        </TabsContent>
-                    );
-                })}
-            </Tabs>
+                        </SelectContent>
+                    </Select>
+                </div>
+            </div>
+            {/* -------------- */}
+
+            {/* --- Résultat --- */}
+            <div className="space-y-10">
+                {filtered.map((lineup, i) => (
+                    <LineupList key={i} lineup={lineup} />
+                ))}
+                {filtered.length === 0 && (
+                    <Notice type="warning">
+                        <span>Aucun lineup ne correspond à ces filtres.</span>
+                    </Notice>
+                )}
+            </div>
+            {/* -------------- */}
         </div>
     );
 }

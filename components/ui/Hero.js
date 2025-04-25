@@ -4,7 +4,7 @@ import Image from "next/image";
 export default function Hero({
      image,
      alt = "Image",
-     height = "h-64 sm:h-80 md:h-96",
+     height = "h-36 sm:h-48 md:h-62",
      children
  }) {
     return (

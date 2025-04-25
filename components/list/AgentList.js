@@ -1,5 +1,3 @@
-// components/MapList.js
-import Link from "next/link";
 import Image from "next/image";
 
 const AgentList = ({ agent, onHandleSelectedAgent }) => {

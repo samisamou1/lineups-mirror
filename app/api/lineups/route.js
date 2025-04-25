@@ -2,7 +2,6 @@ import { NextResponse } from "next/server";
 
 export async function GET() {
     try {
-        // 1️⃣ Fetch côté serveur
         const upstream = await fetch(
             "https://games.samisamou.fr/lineups/lineup.json",
             { next: { revalidate: 3600 } }
@@ -14,12 +13,8 @@ export async function GET() {
             );
         }
         const text = await upstream.text();
-
-        // 2️⃣ On finit le texte par un `return lineups;`
-        //    pour que la Function renvoie l'objet déclaré
         const wrapped = `${text}\nreturn lineups;`;
 
-        // 3️⃣ On exécute le code JS dans une function et on récupère `lineups`
         let data;
         try {
             data = new Function(wrapped)();
@@ -31,7 +26,6 @@ export async function GET() {
             );
         }
 
-        // 4️⃣ On renvoie le JSON au client avec CORS permis
         return NextResponse.json(data, {
             status: 200,
             headers: {

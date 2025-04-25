@@ -9,10 +9,10 @@ export default function AgentPicker({ agents, mapName }) {
 
     return (
         <div className="space-y-4">
-            <AgentFilter agents={agents} onSelect={setSelectedAgent} />
+            <AgentFilter key={mapName} agents={agents} onSelect={setSelectedAgent} />
 
             {selectedAgent && (
-                <Lineups agent={selectedAgent} mapName={mapName} />
+                <Lineups key={selectedAgent.uuid} agent={selectedAgent} mapName={mapName} />
             )}
 
         </div>

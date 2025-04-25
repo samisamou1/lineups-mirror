@@ -14,7 +14,6 @@ export default function InfoLineups({ lineup }) {
             <p>{lineup.description}</p>
             <p className="text-sm text-gray-500">Side : {lineup.side}</p>
 
-            {/* Technique (affichée seulement si lineup.technique existe) */}
             {tech && (
                 <div className="mt-6 p-4 bg-gray-50 rounded-lg">
                     <h4 className="text-lg font-semibold mb-2">Technique</h4>
@@ -25,25 +24,21 @@ export default function InfoLineups({ lineup }) {
                                 <strong>Rebonds :</strong> {tech.bounces}
                             </li>
                         )}
-                        {/* Charge (full, half, etc.) */}
                         {tech.charge && (
                             <li>
                                 <strong>Charge :</strong> {tech.charge}
                             </li>
                         )}
-                        {/* Emplacement de départ */}
                         {tech.from && (
                             <li>
                                 <strong>Depuis :</strong> {tech.from}
                             </li>
                         )}
-                        {/* Point d’atterrissage */}
                         {tech.landing && (
                             <li>
                                 <strong>Atterrissage :</strong> {tech.landing}
                             </li>
                         )}
-                        {/* Si tu as d'autres clefs, tu peux les ajouter ici de la même manière */}
                     </ul>
                 </div>
             )}
