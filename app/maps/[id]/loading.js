@@ -1,3 +1,7 @@
+import MapList from "@/components/list/MapList";
+
 export default function Loading() {
-    return <p>Chargement des infos...</p>;
+
+    return <p>Chargement des informations...</p>
+
 }

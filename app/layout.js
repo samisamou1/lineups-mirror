@@ -1,32 +1,22 @@
-import { Geist, Geist_Mono } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import React from "react";
 
 export const metadata = {
     title: "Maps Valorant",
-    description: "Liste des cartes de Valorant"
+    description: "Liste des cartes de Valorant",
+    keywords: ["Valorant", "Maps", "Lineups", "FPS"],
 };
-
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+    <html lang="fr" dir="ltr">
+      <body>
       <Header />
-        {children}
+          <div className="px-6 py-8 min-h-main">
+              {children}
+          </div>
       <Footer />
       </body>
     </html>

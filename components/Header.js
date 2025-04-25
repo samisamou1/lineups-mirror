@@ -3,7 +3,9 @@ import Link from "next/link";
 const Header = () => {
     return (
         <header className="bg-black text-white p-4 flex justify-between items-center">
-            <Link href="/"><h1 className="text-xl font-bold">UwU Maps</h1></Link>
+            <h1 className="text-xl font-bold">
+                <Link href="/">UwU Maps</Link>
+            </h1>
         </header>
     );
 };

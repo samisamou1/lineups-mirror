@@ -2,7 +2,6 @@
 
 import Notice from "@/components/ui/Notice";
 import LineupList from "@/components/list/LineupList";
-import useLineups from "@/components/hooks/useLineups";
 import { useMemo, useState } from "react";
 import {
     Select,
@@ -11,12 +10,16 @@ import {
     SelectContent,
     SelectItem,
 } from "@/components/ui/select";
+import slugify from "slugify";
 
-export default function Lineups({ agent, mapName }) {
-    const { allLineups, loading, error } = useLineups(
-        agent.displayName,
-        mapName
-    );
+export default function Lineups({ agent, mapName, mapLineups }) {
+
+    const slug = slugify(agent.displayName, { lower: true });
+
+    const allLineups = mapLineups[slug] || [];
+
+    console.log(slug);
+    console.log(mapLineups[slug])
 
     // États de filtre
     const [selectedSide, setSelectedSide]       = useState("Tout");
@@ -37,30 +40,6 @@ export default function Lineups({ agent, mapName }) {
         return ["Tout", ...new Set(base.map((l) => l.ability))];
     }, [allLineups, selectedSide]);
 
-    // États de chargement / erreur / vide
-    if (loading) {
-        return (
-            <Notice type="info">
-                <span>Chargement des lineups…</span>
-            </Notice>
-        );
-    }
-    if (error) {
-        return (
-            <Notice type="error">
-                <span>Erreur de chargement des lineups : {error.message}</span>
-            </Notice>
-        );
-    }
-    if (allLineups.length === 0) {
-        return (
-            <Notice type="warning">
-        <span>
-          Aucune lineup trouvée pour {agent.displayName} sur {mapName}
-        </span>
-            </Notice>
-        );
-    }
 
     // Filtrage combiné
     const filtered = allLineups
@@ -126,11 +105,6 @@ export default function Lineups({ agent, mapName }) {
                 {filtered.map((lineup, i) => (
                     <LineupList key={i} lineup={lineup} />
                 ))}
-                {filtered.length === 0 && (
-                    <Notice type="warning">
-                        <span>Aucun lineup ne correspond à ces filtres.</span>
-                    </Notice>
-                )}
             </div>
             {/* -------------- */}
         </div>

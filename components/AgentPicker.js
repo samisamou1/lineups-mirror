@@ -4,7 +4,7 @@ import { useState } from "react";
 import AgentFilter from "./AgentFilter";
 import Lineups from "@/components/Lineups";
 
-export default function AgentPicker({ agents, mapName }) {
+export default function AgentPicker({ agents, mapName, mapLineups }) {
     const [selectedAgent, setSelectedAgent] = useState(null);
 
     return (
@@ -12,7 +12,7 @@ export default function AgentPicker({ agents, mapName }) {
             <AgentFilter key={mapName} agents={agents} onSelect={setSelectedAgent} />
 
             {selectedAgent && (
-                <Lineups key={selectedAgent.uuid} agent={selectedAgent} mapName={mapName} />
+                <Lineups key={selectedAgent.uuid} agent={selectedAgent} mapName={mapName} mapLineups={mapLineups} />
             )}
 
         </div>
