@@ -1,5 +1,5 @@
 
-import { getAgents, getMapByUuid } from "@/lib/api/valorant";
+import {getAgents, getCompetitiveMaps} from "@/lib/api/valorant";
 import { getLineupsForMap }           from "@/lib/lineups";
 import AgentPicker                    from "@/components/AgentPicker";
 import Hero                           from "@/components/ui/Hero";
@@ -7,21 +7,26 @@ import slugify                        from "slugify";
 import Notice from "@/components/ui/Notice";
 import {Fragment} from "react";
 
-
 export default async function MapDetailPage({ params }) {
-    const { id } = await params;
-    const map    = await getMapByUuid(id);
-    const agents = await getAgents();
+    const { slug } = await params;
+
+    const allMaps = await getCompetitiveMaps();
+
+    const map = allMaps.find(m =>
+     slugify(m.displayName, { lower: true, strict: true }) === slug
+    );
 
     const mapLineups = await getLineupsForMap(map.displayName);
 
     const validSlugs = new Set(Object.keys(mapLineups));
 
-    // On ne garde que ces agents
+    const agents = await getAgents();
+
     const filteredAgents = agents.filter((agent) => {
         const slug = slugify(agent.displayName, { lower: true });
         return validSlugs.has(slug);
     });
+
 
     return (
         <Fragment>
@@ -32,16 +37,14 @@ export default async function MapDetailPage({ params }) {
             </Hero>
 
             {filteredAgents.length !== 0 ? (
-                <div className="text-center mt-4">
-                    <AgentPicker
-                        agents={filteredAgents}
-                        mapName={map.displayName}
-                        mapLineups={mapLineups}
-                    />
-                </div>
+                <AgentPicker
+                    agents={filteredAgents}
+                    mapName={map.displayName}
+                    mapLineups={mapLineups}
+                />
             ) : (
                 <Notice type="error">
-                    Aucun agent trouvé pour cette map.
+                    Aucune lineup trouvée pour cette map.
                 </Notice>
             )}
 

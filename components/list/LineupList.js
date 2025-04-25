@@ -28,7 +28,6 @@ export default function LineupList({ lineup }) {
 
             <div className="w-full lg:w-3/4 relative aspect-video rounded-lg overflow-hidden shadow-lg">
                 <DisplayLineups lineup={lineup} shouldPlay={shouldPlay} />
-
             </div>
         </section>
     );

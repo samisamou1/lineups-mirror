@@ -18,9 +18,6 @@ export default function Lineups({ agent, mapName, mapLineups }) {
 
     const allLineups = mapLineups[slug] || [];
 
-    console.log(slug);
-    console.log(mapLineups[slug])
-
     // États de filtre
     const [selectedSide, setSelectedSide]       = useState("Tout");
     const [selectedAbility, setSelectedAbility] = useState("Tout");
