@@ -11,8 +11,11 @@ import {
     SelectItem,
 } from "@/components/ui/select";
 import slugify from "slugify";
+import {useMap} from "@/components/context/MapContext";
 
-export default function Lineups({ agent, mapName, mapLineups }) {
+export default function Lineups({ agent }) {
+
+    const { mapName, mapLineups } = useMap();
 
     const slug = slugify(agent.displayName, { lower: true });
 

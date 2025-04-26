@@ -4,8 +4,12 @@ import { useState, useMemo } from "react";
 import Image from "next/image";
 import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from "@/components/ui/select";
 import AgentList from "@/components/list/AgentList";
+import {useMap} from "@/components/context/MapContext";
 
-export default function AgentFilter({ agents, onSelect }) {
+export default function AgentFilter({ onSelect }) {
+
+    const { agents } = useMap();
+
     const roles = useMemo(() => {
         const all = agents.map((a) => a.role?.displayName).filter(Boolean);
         return ["All", ...Array.from(new Set(all))];

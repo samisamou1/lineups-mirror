@@ -6,6 +6,7 @@ import Hero                           from "@/components/ui/Hero";
 import slugify                        from "slugify";
 import Notice from "@/components/ui/Notice";
 import {Fragment} from "react";
+import { MapProvider } from "@/components/context/MapContext";
 
 export default async function MapDetailPage({ params }) {
     const { slug } = await params;
@@ -37,11 +38,9 @@ export default async function MapDetailPage({ params }) {
             </Hero>
 
             {filteredAgents.length !== 0 ? (
-                <AgentPicker
-                    agents={filteredAgents}
-                    mapName={map.displayName}
-                    mapLineups={mapLineups}
-                />
+                <MapProvider agents={filteredAgents} mapName={map.displayName} mapLineups={mapLineups}>
+                    <AgentPicker />
+                </MapProvider>
             ) : (
                 <Notice type="error">
                     Aucune lineup trouvée pour cette map.

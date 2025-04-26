@@ -3,16 +3,18 @@
 import {Fragment, useState} from "react";
 import AgentFilter from "./AgentFilter";
 import Lineups from "@/components/Lineups";
+import { useMap } from "@/components/context/MapContext";
 
-export default function AgentPicker({ agents, mapName, mapLineups }) {
+export default function AgentPicker() {
+    const { mapName } = useMap();
     const [selectedAgent, setSelectedAgent] = useState(null);
 
     return (
         <Fragment>
-            <AgentFilter key={mapName} agents={agents} onSelect={setSelectedAgent} />
+            <AgentFilter key={mapName} onSelect={setSelectedAgent} />
 
             {selectedAgent && (
-                <Lineups key={selectedAgent.uuid} agent={selectedAgent} mapName={mapName} mapLineups={mapLineups} />
+                <Lineups key={selectedAgent.uuid} agent={selectedAgent} />
             )}
         </Fragment>
     );
