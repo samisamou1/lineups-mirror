@@ -3,6 +3,8 @@ import Footer from "@/components/Footer";
 import "./globals.css";
 import React from "react";
 
+// export const metadataBase = new URL('https://nextjs-boilerplate-nine-gray-95.vercel.app')
+
 export const metadata = {
     title: "Maps Valorant",
     description: "Liste des cartes de Valorant",

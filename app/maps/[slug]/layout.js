@@ -11,9 +11,23 @@ export async function generateMetadata({params}) {
         slugify(m.displayName, { lower: true, strict: true }) === slug
     );
 
+    const imageUrl = map.splash;
+
     return {
         title: `Map ${map.displayName}`,
         description: `Liste des lineups pour ${map.displayName} par agent`,
+        openGraph: {
+            title: `Map ${map.displayName}`,
+            description: `Liste des lineups pour ${map.displayName} par agent`,
+            images: [
+                {
+                    url: imageUrl,
+                    width: 1200,
+                    height: 630,
+                    alt: map.displayName
+                },
+            ],
+        },
     };
 }
 export default function MapDetailLayout({ children }) {

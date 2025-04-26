@@ -14,12 +14,12 @@ import slugify from "slugify";
 import {useMap} from "@/components/context/MapContext";
 
 export default function Lineups({ agent }) {
-
     const { mapName, mapLineups } = useMap();
-
     const slug = slugify(agent.displayName, { lower: true });
 
-    const allLineups = mapLineups[slug] || [];
+    const allLineups = useMemo(() => {
+        return mapLineups[slug] ?? [];
+    }, [mapLineups, slug]);
 
     // États de filtre
     const [selectedSide, setSelectedSide]       = useState("Tout");
@@ -40,18 +40,21 @@ export default function Lineups({ agent }) {
         return ["Tout", ...new Set(base.map((l) => l.ability))];
     }, [allLineups, selectedSide]);
 
-
     // Filtrage combiné
-    const filtered = allLineups
-        .filter((l) => selectedSide === "Tout" || l.side === selectedSide)
-        .filter((l) => selectedAbility === "Tout" || l.ability === selectedAbility);
+    const filtered = useMemo(() => {
+        return allLineups
+            .filter((l) => selectedSide === "Tout" || l.side === selectedSide)
+            .filter(
+                (l) => selectedAbility === "Tout" || l.ability === selectedAbility
+            );
+    }, [allLineups, selectedSide, selectedAbility]);
 
     return (
         <div className="space-y-6">
             <Notice type="info">
-        <span className="font-medium">
-          Lineups de {agent.displayName} sur {mapName}
-        </span>
+                <span className="font-medium">
+                  Lineups de {agent.displayName} sur {mapName}
+                </span>
             </Notice>
 
             {/* --- FILTRES --- */}

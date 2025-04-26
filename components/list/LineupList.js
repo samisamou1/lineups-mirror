@@ -11,7 +11,7 @@ export default function LineupList({ lineup }) {
         if (!containerRef.current) return;
         const observer = new IntersectionObserver(
             ([entry]) => setShouldPlay(entry.isIntersecting),
-            { threshold: 0.5 }
+            { threshold: 0.9 }
         );
         observer.observe(containerRef.current);
         return () => observer.disconnect();
