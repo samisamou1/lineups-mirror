@@ -2,16 +2,17 @@ import Link from "next/link";
 import Image from "next/image";
 import slugify from "slugify";
 
-const MapList = ({ map }) => {
+export default function MapList({ mapData })  {
 
-    const slug = slugify(map.displayName, { lower: true, strict: true });
+    const slug = slugify(mapData.displayName, { lower: true, strict: true });
 
     return (
         <li className="relative rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 h-48">
             <Link href={`/maps/${slug}`}>
+                <div className="relative h-full w-full">
                 <Image
-                    src={map.splash}
-                    alt={map.displayName}
+                    src={mapData.splash}
+                    alt={mapData.displayName}
                     fill
                     priority
                     sizes="(max-width: 768px) 100vw, 50vw"
@@ -19,11 +20,10 @@ const MapList = ({ map }) => {
                 />
 
                 <h2 className="absolute inset-0 flex items-center justify-center text-white text-2xl font-bold">
-                    {map.displayName}
+                    {mapData.displayName}
                 </h2>
+                </div>
             </Link>
         </li>
     )
 }
-
-export default MapList;

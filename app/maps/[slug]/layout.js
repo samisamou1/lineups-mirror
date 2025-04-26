@@ -28,6 +28,10 @@ export async function generateMetadata({params}) {
                 },
             ],
         },
+        twitter: {
+            card: 'summary_large_image',
+            images: [imageUrl]
+        }
     };
 }
 export default function MapDetailLayout({ children }) {

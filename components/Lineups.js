@@ -2,7 +2,6 @@
 
 import Notice from "@/components/ui/Notice";
 import LineupList from "@/components/list/LineupList";
-import { useMemo, useState } from "react";
 import {
     Select,
     SelectTrigger,
@@ -10,44 +9,23 @@ import {
     SelectContent,
     SelectItem,
 } from "@/components/ui/select";
-import slugify from "slugify";
 import {useMap} from "@/components/context/MapContext";
+import {useLineupFilters} from "@/components/hook/useLineupFilters";
 
 export default function Lineups({ agent }) {
     const { mapName, mapLineups } = useMap();
-    const slug = slugify(agent.displayName, { lower: true });
 
-    const allLineups = useMemo(() => {
-        return mapLineups[slug] ?? [];
-    }, [mapLineups, slug]);
+    const ALL = "Tout";
 
-    // États de filtre
-    const [selectedSide, setSelectedSide]       = useState("Tout");
-    const [selectedAbility, setSelectedAbility] = useState("Tout");
-
-    // Calcul des options dynamiques
-    const sides = useMemo(() => {
-        const base = selectedAbility === "Tout"
-            ? allLineups
-            : allLineups.filter((l) => l.ability === selectedAbility);
-        return ["Tout", ...new Set(base.map((l) => l.side))];
-    }, [allLineups, selectedAbility]);
-
-    const abilities = useMemo(() => {
-        const base = selectedSide === "Tout"
-            ? allLineups
-            : allLineups.filter((l) => l.side === selectedSide);
-        return ["Tout", ...new Set(base.map((l) => l.ability))];
-    }, [allLineups, selectedSide]);
-
-    // Filtrage combiné
-    const filtered = useMemo(() => {
-        return allLineups
-            .filter((l) => selectedSide === "Tout" || l.side === selectedSide)
-            .filter(
-                (l) => selectedAbility === "Tout" || l.ability === selectedAbility
-            );
-    }, [allLineups, selectedSide, selectedAbility]);
+    const {
+        sides,
+        abilities,
+        filteredLineups,
+        selectedSide,
+        setSelectedSide,
+        selectedAbility,
+        setSelectedAbility
+    } = useLineupFilters(agent, mapLineups);
 
     return (
         <div className="space-y-6">
@@ -61,8 +39,9 @@ export default function Lineups({ agent }) {
             <div className="flex flex-wrap justify-center gap-6">
                 {/* Filtre Côté */}
                 <div className="flex flex-col">
-                    <label className="text-sm font-medium mb-1">Côté</label>
+                    <label htmlFor="filter-side" className="text-sm font-medium mb-1">Côté</label>
                     <Select
+                        id="filter-side"
                         value={selectedSide}
                         onValueChange={(v) => setSelectedSide(v)}
                     >
@@ -72,8 +51,8 @@ export default function Lineups({ agent }) {
                         <SelectContent>
                             {sides.map((side) => (
                                 <SelectItem key={side} value={side}>
-                                    {side === "Tout"
-                                        ? "Tout"
+                                    {side === ALL
+                                        ? ALL
                                         : side.charAt(0).toUpperCase() + side.slice(1)}
                                 </SelectItem>
                             ))}
@@ -94,7 +73,7 @@ export default function Lineups({ agent }) {
                         <SelectContent>
                             {abilities.map((ab) => (
                                 <SelectItem key={ab} value={ab}>
-                                    {ab === "Tout" ? "Tout" : ab}
+                                    {ab === ALL ? ALL : ab}
                                 </SelectItem>
                             ))}
                         </SelectContent>
@@ -105,8 +84,8 @@ export default function Lineups({ agent }) {
 
             {/* --- Résultat --- */}
             <div className="space-y-10">
-                {filtered.map((lineup, i) => (
-                    <LineupList key={i} lineup={lineup} />
+                {filteredLineups.map((lineup) => (
+                    <LineupList key={`${agent}-${lineup.ability}-${lineup.side}-${lineup.id}`} lineup={lineup} />
                 ))}
             </div>
             {/* -------------- */}

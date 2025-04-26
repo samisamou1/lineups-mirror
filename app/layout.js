@@ -3,12 +3,26 @@ import Footer from "@/components/Footer";
 import "./globals.css";
 import React from "react";
 
-// export const metadataBase = new URL('https://nextjs-boilerplate-nine-gray-95.vercel.app')
-
 export const metadata = {
     title: "Maps Valorant",
     description: "Liste des cartes de Valorant",
     keywords: ["Valorant", "Maps", "Lineups", "FPS"],
+    openGraph: {
+        title: "Maps Valorant",
+        description: "Liste des lineups Valorant",
+        images: [
+            {
+                url: "/images/valorant-banner.png",
+                width: 1200,
+                height: 630,
+                alt: "Valorant maps banner",
+            },
+        ],
+    },
+    twitter: {
+        card: "summary_large_image",
+        images: ["/images/valorant-banner.png"],
+    },
 };
 
 export default function RootLayout({ children }) {
