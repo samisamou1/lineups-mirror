@@ -12,6 +12,9 @@ const nextConfig = {
                 pathname: '/**',
             },
         ],
+    },
+    env: {
+        VALO_API_BASE: process.env.VALO_API_BASE,
     }
 };
 
