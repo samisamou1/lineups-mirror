@@ -10,18 +10,18 @@ export default function MapList({ mapData })  {
         <li className="relative rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 h-48">
             <Link href={`/maps/${slug}`}>
                 <div className="relative h-full w-full">
-                <Image
-                    src={mapData.splash}
-                    alt={mapData.displayName}
-                    fill
-                    priority
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover"
-                />
+                    <Image
+                        src={mapData.splash}
+                        alt={mapData.displayName}
+                        fill
+                        priority
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        className="object-cover"
+                    />
 
-                <h2 className="absolute inset-0 flex items-center justify-center text-white text-2xl font-bold">
-                    {mapData.displayName}
-                </h2>
+                    <h2 className="absolute inset-0 flex items-center justify-center text-white text-2xl font-bold">
+                        {mapData.displayName}
+                    </h2>
                 </div>
             </Link>
         </li>

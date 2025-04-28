@@ -3,6 +3,8 @@ import Footer from "@/components/Footer";
 import "./globals.css";
 import React from "react";
 
+export const metadataBase = new URL(process.env.NEXT_PUBLIC_SITE_URL)
+
 export const metadata = {
     title: "Maps Valorant",
     description: "Liste des cartes de Valorant",
@@ -30,9 +32,9 @@ export default function RootLayout({ children }) {
     <html lang="fr" dir="ltr">
       <body>
       <Header />
-          <div className="px-6 py-8 min-h-main">
+          <main className="px-6 py-8 min-h-main">
               {children}
-          </div>
+          </main>
       <Footer />
       </body>
     </html>

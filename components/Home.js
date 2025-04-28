@@ -13,21 +13,26 @@ export default function Home({ maps }) {
     return (
         <Fragment>
 
-            <Hero
-                image="/images/valorant-banner.png"
-                alt="Valorant maps sélection"
-            >
-                <h1 className="text-4xl font-extrabold text-white text-center drop-shadow-lg">
-                    Bienvenue sur Maps Valorant
-                </h1>
+            <Hero image="/images/valorant-banner.png" alt="UwU LineupLab">
+                <div className="flex flex-col gap-3">
+                    <h1 className="text-4xl font-extrabold text-white text-center drop-shadow-lg">
+                        Bienvenue sur UwU LineupLab
+                    </h1>
+
+                    <div className="inline-block px-4 py-2 bg-black/50 backdrop-blur-sm rounded-full mx-auto">
+                        <p className="text-lg italic uppercase tracking-wider text-white text-center drop-shadow-md">
+                            Expérimentez, testez, dominez
+                        </p>
+                    </div>
+                </div>
             </Hero>
 
-          <h1 className="text-3xl font-bold mb-6">Choisissez une map</h1>
-          <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-6">
-            {sortedMaps.map((item) => (
-                <MapList mapData={item} key={item.uuid} />
-            ))}
-          </ul>
+            <h1 className="text-3xl font-bold mb-6">Choisissez une map</h1>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-6">
+                {sortedMaps.map((item) => (
+                    <MapList mapData={item} key={item.uuid} />
+                ))}
+            </ul>
         </Fragment>
     );
 }
