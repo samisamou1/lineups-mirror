@@ -2,7 +2,8 @@
   "version": 1,
   "config": {
     "env": {
-      "VALO_API_BASE": "https://valorant-api.com/v1"
+      "VALO_API_BASE": "https://valorant-api.com/v1",
+      "NEXT_PUBLIC_SITE_URL": "https://lineups.samisamou.fr"
     },
     "webpack": null,
     "eslint": {

@@ -3,9 +3,10 @@ import Footer from "@/components/Footer";
 import "./globals.css";
 import React from "react";
 
-export const metadataBase = new URL("https://lineups.samisamou.fr");
+export const metadataBase = new URL(process.env.NEXT_PUBLIC_SITE_URL);
 
 export const metadata = {
+    metadataBase,
     title: "Maps Valorant",
     description: "Liste des cartes de Valorant",
     keywords: ["Valorant", "Maps", "Lineups", "FPS"],

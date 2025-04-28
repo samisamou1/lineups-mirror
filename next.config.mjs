@@ -15,6 +15,7 @@ const nextConfig = {
     },
     env: {
         VALO_API_BASE: process.env.VALO_API_BASE,
+        NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
     }
 };
 
