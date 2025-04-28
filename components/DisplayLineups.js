@@ -1,7 +1,11 @@
 "use client";
 import { useState } from "react";
+import {useLineup} from "@/components/context/LineupContext";
 
-export default function DisplayLineups({ lineup, shouldPlay }) {
+export default function DisplayLineups({ shouldPlay }) {
+
+    const { lineup } = useLineup();
+
     const [isLoading, setIsLoading] = useState(true);
     const [hasError, setHasError] = useState(false);
 

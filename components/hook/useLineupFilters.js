@@ -1,4 +1,3 @@
-// hooks/useLineupFilters.js
 import { useState, useMemo } from "react";
 import slugify from "slugify";
 
@@ -20,42 +19,52 @@ export function useLineupFilters(agent, mapLineups) {
     // 3) États de filtre
     const [selectedSide, setSelectedSide] = useState(ALL);
     const [selectedAbility, setSelectedAbility] = useState(ALL);
+    const [selectedSite, setSelectedSite] = useState(ALL);
 
-    // 4) Options dynamiques pour les côtés
+    // 4) Options dynamiques pour "Côté"
     const sides = useMemo(() => {
-        const base = selectedAbility === ALL
-            ? allLineups
-            : allLineups.filter((l) => l.ability === selectedAbility);
+        let base = allLineups;
+        if (selectedAbility !== ALL) base = base.filter(l => l.ability === selectedAbility);
+        if (selectedSite    !== ALL) base = base.filter(l => l.site    === selectedSite);
+        return [ALL, ...new Set(base.map(l => l.side))];
+    }, [allLineups, selectedAbility, selectedSite]);
 
-        return [ALL, ...Array.from(new Set(base.map((l) => l.side)))];
-    }, [allLineups, selectedAbility]);
-
-    // 5) Options dynamiques pour les abilities
+    // 5) Options dynamiques pour "Abilité"
     const abilities = useMemo(() => {
-        const base = selectedSide === ALL
-            ? allLineups
-            : allLineups.filter((l) => l.side === selectedSide);
+        let base = allLineups;
+        if (selectedSide !== ALL)    base = base.filter(l => l.side    === selectedSide);
+        if (selectedSite !== ALL)    base = base.filter(l => l.site    === selectedSite);
+        return [ALL, ...new Set(base.map(l => l.ability))];
+    }, [allLineups, selectedSide, selectedSite]);
 
-        return [ALL, ...Array.from(new Set(base.map((l) => l.ability)))];
-    }, [allLineups, selectedSide]);
-
-    // 6) Lineups filtrées selon les deux critères
-    const filteredLineups = useMemo(() => {
-        return allLineups.filter(
-            (l) =>
-                (selectedSide === ALL || l.side === selectedSide) &&
-                (selectedAbility === ALL || l.ability === selectedAbility)
-        );
+    // 6) Options dynamiques pour "Site"
+    const sites = useMemo(() => {
+        let base = allLineups;
+        if (selectedSide    !== ALL) base = base.filter(l => l.side    === selectedSide);
+        if (selectedAbility !== ALL) base = base.filter(l => l.ability === selectedAbility);
+        return [ALL, ...new Set(base.map(l => l.site))];
     }, [allLineups, selectedSide, selectedAbility]);
+
+    // 7) Ligne up filtrées
+    const filteredLineups = useMemo(() => {
+        return allLineups.filter(l =>
+            (selectedSide    === ALL || l.side    === selectedSide)    &&
+            (selectedAbility === ALL || l.ability === selectedAbility) &&
+            (selectedSite    === ALL || l.site    === selectedSite)
+        );
+    }, [allLineups, selectedSide, selectedAbility, selectedSite]);
 
     return {
         allLineups,
         sides,
         abilities,
+        sites,
         filteredLineups,
         selectedSide,
         setSelectedSide,
         selectedAbility,
         setSelectedAbility,
+        selectedSite,
+        setSelectedSite,
     };
 }

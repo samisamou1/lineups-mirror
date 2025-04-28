@@ -1,6 +1,5 @@
 {
   "/_not-found/page": "/_not-found",
-  "/api/lineups/route": "/api/lineups",
   "/favicon.ico/route": "/favicon.ico",
   "/page": "/",
   "/maps/[slug]/page": "/maps/[slug]"

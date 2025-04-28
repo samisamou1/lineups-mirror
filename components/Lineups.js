@@ -14,18 +14,20 @@ import {useLineupFilters} from "@/components/hook/useLineupFilters";
 
 export default function Lineups({ agent }) {
     const { mapName, mapLineups } = useMap();
-
     const ALL = "Tout";
 
     const {
-        sides,
-        abilities,
-        filteredLineups,
-        selectedSide,
-        setSelectedSide,
-        selectedAbility,
-        setSelectedAbility
+        sides, abilities, sites, filteredLineups,
+        selectedSide, setSelectedSide,
+        selectedAbility, setSelectedAbility,
+        selectedSite, setSelectedSite,
     } = useLineupFilters(agent, mapLineups);
+
+    const resetFilters = () => {
+        setSelectedSide(ALL);
+        setSelectedAbility(ALL);
+        setSelectedSite(ALL);
+    };
 
     return (
         <div className="space-y-6">
@@ -78,6 +80,36 @@ export default function Lineups({ agent }) {
                             ))}
                         </SelectContent>
                     </Select>
+                </div>
+
+                {/* Filtre Side */}
+                <div className="flex flex-col">
+                    <label className="text-sm font-medium mb-1">Site</label>
+                    <Select
+                        value={selectedSite}
+                        onValueChange={(v) => setSelectedSite(v)}
+                    >
+                        <SelectTrigger className="w-32">
+                            <SelectValue placeholder="Tout" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            {sites.map((ab) => (
+                                <SelectItem key={ab} value={ab}>
+                                    {ab === ALL ? ALL : ab}
+                                </SelectItem>
+                            ))}
+                        </SelectContent>
+                    </Select>
+                </div>
+
+                {/* Bouton Réinitialiser */}
+                <div className="flex flex-col justify-end">
+                    <button
+                        onClick={resetFilters}
+                        className="ml-auto px-4 py-2 bg-blue-500 text-white text-sm font-medium rounded-lg hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-300"
+                    >
+                        Réinitialiser
+                    </button>
                 </div>
             </div>
             {/* -------------- */}
