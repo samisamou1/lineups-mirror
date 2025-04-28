@@ -62,7 +62,7 @@ export default function Lineups({ agent }) {
 
                 {/* Filtre Ability */}
                 <div className="flex flex-col">
-                    <label className="text-sm font-medium mb-1">Ability</label>
+                    <label className="text-sm font-medium mb-1">Abilité</label>
                     <Select
                         value={selectedAbility}
                         onValueChange={(v) => setSelectedAbility(v)}
