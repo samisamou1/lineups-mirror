@@ -2,7 +2,7 @@ import React, {Fragment} from 'react';
 import {getCompetitiveMaps} from "@/lib/api/valorant";
 import slugify from "slugify";
 
-export const metadataBase = new URL(process.env.NEXT_PUBLIC_SITE_URL)
+export const metadataBase = new URL("https://lineups.samisamou.fr");
 
 export async function generateMetadata({params}) {
 
