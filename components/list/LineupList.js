@@ -22,7 +22,7 @@ export default function LineupList({ lineup }) {
     return (
         <section
             ref={containerRef}
-            className="flex flex-col lg:flex-row items-center justify-center gap-8 px-4 py-8 m-0"
+            className="flex flex-col lg:flex-row items-center justify-center gap-8 pt-8 m-0"
         >
 
             <LineupProvider lineup={lineup}>

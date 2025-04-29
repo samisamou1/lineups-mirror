@@ -8,7 +8,7 @@ export default function Hero({
      children
  }) {
     return (
-        <div className={`relative w-full ${height} mb-8 rounded-lg overflow-hidden shadow-lg`}>
+        <div className={`relative w-full ${height} mb-8 overflow-hidden shadow-lg`}>
             <Image
                 src={image}
                 alt={alt}

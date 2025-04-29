@@ -30,7 +30,7 @@ export default function Lineups({ agent }) {
     };
 
     return (
-        <div className="space-y-6">
+        <div className="space-y-6 mt-10">
             <Notice type="info">
                 <span className="font-medium">
                   Lineups de {agent.displayName} sur {mapName}

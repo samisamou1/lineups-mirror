@@ -119,9 +119,3 @@
     @apply bg-background text-foreground;
   }
 }
-
-@layer utilities {
-  .min-h-main {
-    min-height: calc(100vh - 60px - 56px);
-  }
-}

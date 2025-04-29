@@ -33,7 +33,7 @@ export default function RootLayout({ children }) {
     <html lang="fr" dir="ltr">
       <body>
       <Header />
-          <main className="px-6 py-8 min-h-main">
+          <main>
               {children}
           </main>
       <Footer />

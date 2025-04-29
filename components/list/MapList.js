@@ -7,7 +7,7 @@ export default function MapList({ mapData })  {
     const slug = slugify(mapData.displayName, { lower: true, strict: true });
 
     return (
-        <li className="relative rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 h-48">
+        <li className="relative rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 h-40 sm:h-48">
             <Link href={`/maps/${slug}`}>
                 <div className="relative h-full w-full">
                     <Image
