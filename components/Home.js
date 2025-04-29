@@ -21,7 +21,7 @@ export default function Home({ maps }) {
 
                     <div className="inline-block px-4 py-2 bg-black/50 backdrop-blur-sm rounded-full mx-auto">
                         <p className="text-sm sm:text-base md:text-lg italic uppercase tracking-wider text-white text-center drop-shadow-md">
-                            Expérimentez, testez, dominez
+                            Expérimentez, testez, dominez!
                         </p>
                     </div>
                 </div>
