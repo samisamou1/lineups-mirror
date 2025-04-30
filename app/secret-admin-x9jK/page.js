@@ -37,7 +37,7 @@ export default function AdminPage() {
     }, [])
 
     const fetchLineups = () =>
-        fetch('/secret-admin-x9jK/api')
+        fetch('/secret-admin-x9jK/api', { cache: 'no-store' })
             .then(r => r.json())
             .then(setData)
             .catch(console.error)
@@ -89,6 +89,7 @@ export default function AdminPage() {
         const method = isEdit ? 'PUT' : 'POST'
         const res = await fetch('/secret-admin-x9jK/api', {
             method,
+            cache: 'no-store',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)
         })
