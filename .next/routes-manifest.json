@@ -41,18 +41,6 @@
       "regex": "^/favicon\\.ico(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/favicon\\.ico(?:/)?$"
-    },
-    {
-      "page": "/secret-admin-x9jK",
-      "regex": "^/secret\\-admin\\-x9jK(?:/)?$",
-      "routeKeys": {},
-      "namedRegex": "^/secret\\-admin\\-x9jK(?:/)?$"
-    },
-    {
-      "page": "/secret-admin-x9jK/api",
-      "regex": "^/secret\\-admin\\-x9jK/api(?:/)?$",
-      "routeKeys": {},
-      "namedRegex": "^/secret\\-admin\\-x9jK/api(?:/)?$"
     }
   ],
   "dataRoutes": [],

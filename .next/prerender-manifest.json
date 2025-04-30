@@ -1,31 +1,6 @@
 {
   "version": 4,
   "routes": {
-    "/": {
-      "experimentalBypassFor": [
-        {
-          "type": "header",
-          "key": "Next-Action"
-        },
-        {
-          "type": "header",
-          "key": "content-type",
-          "value": "multipart/form-data;.*"
-        }
-      ],
-      "initialRevalidateSeconds": 3600,
-      "initialExpireSeconds": 31536000,
-      "srcRoute": "/",
-      "dataRoute": "/index.rsc",
-      "allowHeader": [
-        "host",
-        "x-matched-path",
-        "x-prerender-revalidate",
-        "x-prerender-revalidate-if-generated",
-        "x-next-revalidated-tags",
-        "x-next-revalidate-tag-token"
-      ]
-    },
     "/favicon.ico": {
       "initialHeaders": {
         "cache-control": "public, max-age=0, must-revalidate",
@@ -55,7 +30,7 @@
         "x-next-revalidate-tag-token"
       ]
     },
-    "/secret-admin-x9jK": {
+    "/": {
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -67,9 +42,10 @@
           "value": "multipart/form-data;.*"
         }
       ],
-      "initialRevalidateSeconds": false,
-      "srcRoute": "/secret-admin-x9jK",
-      "dataRoute": "/secret-admin-x9jK.rsc",
+      "initialRevalidateSeconds": 3600,
+      "initialExpireSeconds": 31536000,
+      "srcRoute": "/",
+      "dataRoute": "/index.rsc",
       "allowHeader": [
         "host",
         "x-matched-path",
@@ -83,8 +59,8 @@
   "dynamicRoutes": {},
   "notFoundRoutes": [],
   "preview": {
-    "previewModeId": "e911d8b6fca8a5b875292de360d4153b",
-    "previewModeSigningKey": "476d056d60dad0e6d9bd361f86e028da008fdf9fa8449d417791dc408092e232",
-    "previewModeEncryptionKey": "74d99d747efee7b8e0e6fac1b2fa1e52566bb915f86e3dae0f8ba6036186fbef"
+    "previewModeId": "146d693cc63592734ff4137b568a3ae1",
+    "previewModeSigningKey": "48ca23d06cb591da22a54568f6cfab9f2006f61662aac1d6d41df5f23990505e",
+    "previewModeEncryptionKey": "1508d18d89f900f2f102b641358742b4a6ad4cfd1e7e3ad438417e0c71fef8b2"
   }
 }

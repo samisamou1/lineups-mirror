@@ -1,8 +1,6 @@
 {
   "/_not-found/page": "app/_not-found/page.js",
-  "/secret-admin-x9jK/api/route": "app/secret-admin-x9jK/api/route.js",
   "/favicon.ico/route": "app/favicon.ico/route.js",
   "/page": "app/page.js",
-  "/secret-admin-x9jK/page": "app/secret-admin-x9jK/page.js",
   "/maps/[slug]/page": "app/maps/[slug]/page.js"
 }

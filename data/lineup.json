@@ -114,25 +114,6 @@
           "jump": "Non"
         }
       }
-    ],
-    "sage": [],
-    "cypher": [],
-    "breach": [
-      {
-        "site": "A",
-        "side": "Attaque",
-        "ability": "test",
-        "video": "https://www.youtube.com/watch?v=yf5NOyy1SXU",
-        "description": "test",
-        "techniqueFields": [
-          {
-            "key": "",
-            "value": ""
-          }
-        ],
-        "technique": {},
-        "id": 5
-      }
     ]
   },
   "split": {
@@ -200,19 +181,6 @@
           "from": "MAIN B",
           "landing": "BACK GEN"
         }
-      }
-    ]
-  },
-  "bind": {
-    "tejo": [
-      {
-        "id": 1,
-        "site": "A",
-        "side": "test",
-        "ability": "test",
-        "video": "https://www.youtube.com/watch?v=Na0w3Mz46GA",
-        "description": "test",
-        "technique": {}
       }
     ]
   }
