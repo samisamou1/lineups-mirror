@@ -1,0 +1,7 @@
+# DO NOT REMOVE. CLOUDLINUX PASSENGER CONFIGURATION BEGIN
+PassengerAppRoot "/home/hosa6190/lineups.samisamou.fr"
+PassengerBaseURI "/"
+PassengerNodejs "/home/hosa6190/nodevenv/lineups.samisamou.fr/22/bin/node"
+PassengerAppType node
+PassengerStartupFile app.js
+# DO NOT REMOVE. CLOUDLINUX PASSENGER CONFIGURATION END
