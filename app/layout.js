@@ -33,9 +33,7 @@ export default function RootLayout({ children }) {
     <html lang="fr" dir="ltr">
       <body>
       <Header />
-          <main>
-              {children}
-          </main>
+        {children}
       <Footer />
       </body>
     </html>

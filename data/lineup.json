@@ -1,187 +1,218 @@
 {
-    "ascent": {
-        "sova": [
-            {
-                "id": 1,
-                "site": "B",
-                "side": "Attaque",
-                "ability": "Recon Bolt",
-                "video": "https://www.youtube.com/watch?v=fYMeB_xP3bg",
-                "description": "Flèche depuis le main B pour scanner site B.",
-                "technique": {
-                    "bounces": 0,
-                    "charge": "full",
-                    "from": "main B",
-                    "landing": "tree Site B"
-                }
-            },
-            {
-                "id": 2,
-                "site": "A",
-                "side": "Défense",
-                "ability": "Recon Bolt",
-                "video": "https://www.youtube.com/watch?v=hbb40GwbKVc",
-                "description": "Flèche depuis le site B pour scanner site A.",
-                "technique": {
-                    "bounces": 0,
-                    "charge": "3",
-                    "from": "Site B",
-                    "landing": "Site A"
-                }
-            },
-            {
-                "id": 3,
-                "site": "A",
-                "side": "Défense",
-                "ability": "Recon Bolt",
-                "video": "https://www.youtube.com/watch?v=C3386lfCC0k",
-                "description": "Flèche depuis le site B pour scanner main A.",
-                "technique": {
-                    "bounces": 0,
-                    "charge": "3",
-                    "from": "Site B",
-                    "landing": "Main A"
-                }
-            }
+  "ascent": {
+    "sova": [
+      {
+        "id": 1,
+        "site": "B",
+        "side": "Attaque",
+        "ability": "Recon Bolt",
+        "video": "https://www.youtube.com/watch?v=fYMeB_xP3bg",
+        "description": "Flèche depuis le main B pour scanner site B.",
+        "technique": {
+          "bounces": 0,
+          "charge": "full",
+          "from": "main B",
+          "landing": "tree Site B"
+        }
+      },
+      {
+        "id": 2,
+        "site": "A",
+        "side": "Défense",
+        "ability": "Recon Bolt",
+        "video": "https://www.youtube.com/watch?v=hbb40GwbKVc",
+        "description": "Flèche depuis le site B pour scanner site A.",
+        "technique": {
+          "bounces": 0,
+          "charge": "3",
+          "from": "Site B",
+          "landing": "Site A"
+        }
+      },
+      {
+        "id": 3,
+        "site": "A",
+        "side": "Défense",
+        "ability": "Recon Bolt",
+        "video": "https://www.youtube.com/watch?v=C3386lfCC0k",
+        "description": "Flèche depuis le site B pour scanner main A.",
+        "technique": {
+          "bounces": 0,
+          "charge": "3",
+          "from": "Site B",
+          "landing": "Main A"
+        }
+      }
+    ],
+    "killjoy": [
+      {
+        "id": 1,
+        "site": "B",
+        "side": "Attaque",
+        "ability": "Nanite",
+        "video": "https://www.youtube.com/watch?v=_HmRuIhENFQ",
+        "description": "Nanite pour les stairs",
+        "technique": {
+          "from": "B main",
+          "landing": "stairs",
+          "jump": "Oui"
+        }
+      },
+      {
+        "id": 2,
+        "site": "A",
+        "side": "Attaque",
+        "ability": "Nanite",
+        "video": "https://www.youtube.com/watch?v=27Nb6oOUGs8",
+        "description": "Nanite pour le tree",
+        "technique": {
+          "from": "A main",
+          "landing": "tree",
+          "jump": "Non"
+        }
+      },
+      {
+        "id": 3,
+        "site": "A",
+        "side": "Défense",
+        "ability": "Nanite",
+        "video": "https://www.youtube.com/watch?v=MQnvRW922gU",
+        "description": "Nanite pour le vin",
+        "technique": {
+          "from": "tree",
+          "landing": "wine",
+          "jump": "Non"
+        }
+      }
+    ],
+    "brimstone": [
+      {
+        "id": 1,
+        "site": "B",
+        "side": "Défense",
+        "ability": "Molotov",
+        "video": "https://www.youtube.com/watch?v=liQMWLS29Qw",
+        "description": "Antirush pour le main B depuis pizza",
+        "technique": {
+          "from": "Pizza",
+          "landing": "mainB",
+          "jump": "Non"
+        }
+      }
+    ],
+    "phoenix": [
+      {
+        "id": 1,
+        "site": "A",
+        "side": "Défense",
+        "ability": "Molly",
+        "video": "https://www.youtube.com/watch?v=CoVjvPRjU0o",
+        "description": "Molly Dézonage A main",
+        "technique": {
+          "from": "SITE A",
+          "landing": "ORBE A",
+          "jump": "Non"
+        }
+      }
+    ],
+    "sage": [],
+    "cypher": [
+      {
+        "site": "1",
+        "side": "Attaque",
+        "ability": "test",
+        "video": "https://www.youtube.com/watch?v=W_dhnI2xucY",
+        "description": "test",
+        "techniqueFields": [
+          {
+            "key": "",
+            "value": ""
+          }
         ],
-        "killjoy": [
-            {
-                "id": 1,
-                "site": "B",
-                "side": "Attaque",
-                "ability": "Nanite",
-                "video": "https://www.youtube.com/watch?v=_HmRuIhENFQ",
-                "description": "Nanite pour les stairs",
-                "technique": {
-                    "from": "B main",
-                    "landing": "stairs",
-                    "jump": "Oui"
-                }
-            },
-            {
-                "id": 2,
-                "site": "A",
-                "side": "Attaque",
-                "ability": "Nanite",
-                "video": "https://www.youtube.com/watch?v=27Nb6oOUGs8",
-                "description": "Nanite pour le tree",
-                "technique": {
-                    "from": "A main",
-                    "landing": "tree",
-                    "jump": "Non"
-                }
-            },
-            {
-                "id": 3,
-                "site": "A",
-                "side": "Défense",
-                "ability": "Nanite",
-                "video": "https://www.youtube.com/watch?v=MQnvRW922gU",
-                "description": "Nanite pour le vin",
-                "technique": {
-                    "from": "tree",
-                    "landing": "wine",
-                    "jump": "Non"
-                }
-            }
-        ],
-        "brimstone": [
-            {
-                "id": 1,
-                "site": "B",
-                "side": "Défense",
-                "ability": "Molotov",
-                "video": "https://www.youtube.com/watch?v=liQMWLS29Qw",
-                "description": "Antirush pour le main B depuis pizza",
-                "technique": {
-                    "from": "Pizza",
-                    "landing": "mainB",
-                    "jump": "Non"
-                }
-            }
-        ],
-        "phoenix": [
-            {
-                "id": 1,
-                "site": "A",
-                "side": "Défense",
-                "ability": "Molly",
-                "video": "https://www.youtube.com/watch?v=CoVjvPRjU0o",
-                "description": "Molly Dézonage A main",
-                "technique": {
-                    "from": "SITE A",
-                    "landing": "ORBE A",
-                    "jump": "Non"
-                }
-            }
-        ]
-    },
-    "split": {
-        "raze": [
-            {
-                "id": 1,
-                "site": "B",
-                "side": "Attaque",
-                "ability": "Grenade",
-                "video": "https://www.youtube.com/watch?v=0MmX9n8Oj9o",
-                "description": "Grenade anti trappes cypher",
-                "technique": {
-                    "from": "B Lobby",
-                    "landing": "Site B"
-                }
-            },
-            {
-                "id": 2,
-                "site": "A",
-                "side": "Attaque",
-                "ability": "Grenade",
-                "video": "https://www.youtube.com/watch?v=Iv5ISnETIjY",
-                "description": "Grenade anti trappes cypher",
-                "technique": {
-                    "from": "A Lobby",
-                    "landing": "Site A"
-                }
-            },
-            {
-                "id": 3,
-                "site": "A",
-                "side": "Attaque",
-                "ability": "Grenade",
-                "video": "https://www.youtube.com/watch?v=nAyj3RwKieg",
-                "description": "Dézonage Heaven",
-                "technique": {
-                    "from": "A Lobby",
-                    "landing": "Heaven A"
-                }
-            },
-            {
-                "id": 4,
-                "site": "A",
-                "side": "Défense",
-                "ability": "Grenade",
-                "video": "https://www.youtube.com/watch?v=f0cX_J0NbO0",
-                "description": "Dézonage Main A",
-                "technique": {
-                    "from": "Heaven A",
-                    "landing": "Main A"
-                }
-            }
-        ]
-    },
-    "pearl": {
-        "neon": [
-            {
-                "id": 1,
-                "site": "B",
-                "side": "Attaque",
-                "ability": "Stun",
-                "video": "https://www.youtube.com/watch?v=1pomebHF7JU",
-                "description": "Stun Long B to back Gen",
-                "technique": {
-                    "from": "MAIN B",
-                    "landing": "BACK GEN"
-                }
-            }
-        ]
-    }
+        "technique": {},
+        "id": 5
+      }
+    ]
+  },
+  "split": {
+    "raze": [
+      {
+        "id": 1,
+        "site": "B",
+        "side": "Attaque",
+        "ability": "Grenade",
+        "video": "https://www.youtube.com/watch?v=0MmX9n8Oj9o",
+        "description": "Grenade anti trappes cypher",
+        "technique": {
+          "from": "B Lobby",
+          "landing": "Site B"
+        }
+      },
+      {
+        "id": 2,
+        "site": "A",
+        "side": "Attaque",
+        "ability": "Grenade",
+        "video": "https://www.youtube.com/watch?v=Iv5ISnETIjY",
+        "description": "Grenade anti trappes cypher",
+        "technique": {
+          "from": "A Lobby",
+          "landing": "Site A"
+        }
+      },
+      {
+        "id": 3,
+        "site": "A",
+        "side": "Attaque",
+        "ability": "Grenade",
+        "video": "https://www.youtube.com/watch?v=nAyj3RwKieg",
+        "description": "Dézonage Heaven",
+        "technique": {
+          "from": "A Lobby",
+          "landing": "Heaven A"
+        }
+      },
+      {
+        "id": 4,
+        "site": "A",
+        "side": "Défense",
+        "ability": "Grenade",
+        "video": "https://www.youtube.com/watch?v=f0cX_J0NbO0",
+        "description": "Dézonage Main A",
+        "technique": {
+          "from": "Heaven A",
+          "landing": "Main A"
+        }
+      }
+    ]
+  },
+  "pearl": {
+    "neon": [
+      {
+        "id": 1,
+        "site": "B",
+        "side": "Attaque",
+        "ability": "Stun",
+        "video": "https://www.youtube.com/watch?v=1pomebHF7JU",
+        "description": "Stun Long B to back Gen",
+        "technique": {
+          "from": "MAIN B",
+          "landing": "BACK GEN"
+        }
+      }
+    ]
+  },
+  "bind": {
+    "tejo": [
+      {
+        "id": 1,
+        "site": "A",
+        "side": "test",
+        "ability": "test",
+        "video": "https://www.youtube.com/watch?v=Na0w3Mz46GA",
+        "description": "test",
+        "technique": {}
+      }
+    ]
+  }
 }
