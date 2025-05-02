@@ -2,9 +2,9 @@
 
 import {Fragment} from "react";
 import MapList from "@/components/list/MapList";
+import Hero from "@/components/ui/Hero";
 
 import sortBy from 'lodash/sortBy';
-import Hero from "@/components/ui/Hero";
 
 export default function Home({ maps }) {
 
@@ -29,7 +29,7 @@ export default function Home({ maps }) {
 
             <main className="px-3 md:px-6 py-6 md:py-8 min-h-[calc(100vh-60px-56px-248px-32px)]">
                 <h1 className="text-3xl font-bold mb-6">Choisissez une map</h1>
-                <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-6">
+                <ul className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-6">
                     {sortedMaps.map((item) => (
                         <MapList mapData={item} key={item.uuid} />
                     ))}
