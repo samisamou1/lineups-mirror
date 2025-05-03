@@ -1,11 +1,19 @@
 "use client";
-import { createContext, useContext } from "react";
+import {createContext, useContext, useMemo, useState} from "react";
 
 const MapContext = createContext();
 
-export function MapProvider({ children, agents, mapName, mapLineups }) {
+export function MapProvider({ children, agents, map, mapLineups }) {
+
+    const [selectedAgent, setSelectedAgent] = useState(null);
+
+    const value = useMemo(
+        () => ({ agents, map, mapLineups, selectedAgent, setSelectedAgent }),
+        [agents, map, mapLineups, selectedAgent]
+    );
+
     return (
-        <MapContext.Provider value={{ agents, mapName, mapLineups }}>
+        <MapContext.Provider value={value}>
             {children}
         </MapContext.Provider>
     );

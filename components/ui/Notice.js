@@ -1,5 +1,5 @@
 
-export default function Notice({ type = "info", children }) {
+export default function Notice({ type = "info", withIcon = "true", children }) {
     const styles = {
         info: {
             bg: "bg-blue-100 dark:bg-blue-400/10",
@@ -55,23 +55,23 @@ export default function Notice({ type = "info", children }) {
 
     return (
         <div className="flex flex-col items-center justify-center">
-            <div
-                className={`flex items-center gap-4 rounded-lg p-6 shadow-md outline outline-black/5 dark:bg-gray-800 ${style.bg} ${style.border}`}
-            >
-        <span
-            className={`inline-flex shrink-0 rounded-full border p-2 ${style.border} ${style.bg}`}
-        >
-          <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              strokeWidth={1.5}
-              stroke="currentColor"
-              className={`size-6 ${style.iconColor}`}
-          >
-            {style.icon}
-          </svg>
-        </span>
+            <div className={`flex items-center gap-4 rounded-lg p-6 shadow-md outline outline-black/5 dark:bg-gray-800 ${style.bg} ${style.border}`}>
+
+                {withIcon && (
+
+                <span className={`inline-flex shrink-0 rounded-full border p-2 ${style.border} ${style.bg}`}>
+                  <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      strokeWidth={1.5}
+                      stroke="currentColor"
+                      className={`size-6 ${style.iconColor}`}
+                  >
+                    {style.icon}
+                  </svg>
+                </span>
+                )}
 
                 <div className="text-gray-700 dark:text-gray-400">{children}</div>
             </div>

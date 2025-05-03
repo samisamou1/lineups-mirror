@@ -2,7 +2,6 @@
 import React, { useRef, useState, useEffect } from "react";
 import DisplayLineups from "@/components/DisplayLineups";
 import InfoLineups from "@/components/InfoLineups";
-import AgentPicker from "@/components/AgentPicker";
 import {LineupProvider} from "@/components/context/LineupContext";
 
 export default function LineupList({ lineup }) {
@@ -24,7 +23,6 @@ export default function LineupList({ lineup }) {
             ref={containerRef}
             className="flex flex-col lg:flex-row items-center justify-center gap-8 pt-8 m-0"
         >
-
             <LineupProvider lineup={lineup}>
                 <div className="w-full lg:w-1/4 text-center lg:text-left space-y-4 max-w-2xl">
                     <InfoLineups />
