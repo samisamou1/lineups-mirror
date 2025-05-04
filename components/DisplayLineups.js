@@ -20,7 +20,7 @@ export default function DisplayLineups({ shouldPlay }) {
     }
 
     const embedUrl = videoId
-        ? `https://www.youtube.com/embed/${videoId}?rel=0&mute=1&autoplay=${shouldPlay ? 1 : 0}&loop=1&playlist=${videoId}&controls=0&showinfo=0&modestbranding=1`
+        ? `https://www.youtube.com/embed/${videoId}?rel=0&mute=1&autoplay=${shouldPlay ? 1 : 0}&loop=1&playlist=${videoId}&controls=1&showinfo=0&modestbranding=1`
         : "";
 
     return (

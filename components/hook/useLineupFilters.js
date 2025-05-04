@@ -21,7 +21,7 @@ export function useLineupFilters(agent, mapLineups) {
     const [selectedAbility, setSelectedAbility] = useState(ALL);
     const [selectedSite, setSelectedSite] = useState(ALL);
 
-    // 4) Options dynamiques pour "Côté"
+    // 4) Options dynamiques pour "Type"
     const sides = useMemo(() => {
         let base = allLineups;
         if (selectedAbility !== ALL) base = base.filter(l => l.ability === selectedAbility);

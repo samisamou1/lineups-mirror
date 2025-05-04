@@ -4,11 +4,11 @@ import Image from "next/image";
 export default function Hero({
      image,
      alt = "Image",
-     height = "h-36 sm:h-48 md:h-62",
+     styles = "h-36 sm:h-48 md:h-62",
      children
  }) {
     return (
-        <div className={`relative w-full ${height} mb-8 overflow-hidden shadow-lg`}>
+        <div className={`relative w-full ${styles} overflow-hidden shadow-lg`}>
             <Image
                 src={image}
                 alt={alt}

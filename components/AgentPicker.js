@@ -31,18 +31,7 @@ export default function AgentPicker() {
             {selectedAgent ? (
 
                 <div>
-                    <div className="text-center mb-4">
-                        <div className="relative aspect-square w-full max-w-xs mx-auto rounded-xl overflow-hidden shadow-lg">
-                            <Image
-                                src={selectedAgent.fullPortrait || selectedAgent.displayIcon}
-                                alt={selectedAgent.displayName}
-                                fill
-                                sizes="(max-width: 768px) 100vw, 50vw"
-                                className="object-cover"
-                            />
-                        </div>
-                    </div>
-                    <div className="flex justify-center mb-6">
+                    <div className="flex justify-center mb-10">
 
                         <button
                             onClick={resetSelectedAgent}
@@ -55,6 +44,7 @@ export default function AgentPicker() {
               hover:from-blue-600 hover:to-cyan-500
               focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-cyan-300
               transition-colors
+              cursor-pointer
             "
                         >
                             <svg
