@@ -3,13 +3,13 @@ import {createContext, useContext, useMemo, useState} from "react";
 
 const MapContext = createContext();
 
-export function MapProvider({ children, agents, map, mapLineups }) {
+export function MapProvider({ children, agents, map, mapLineups, mapSetups }) {
 
     const [selectedAgent, setSelectedAgent] = useState(null);
 
     const value = useMemo(
-        () => ({ agents, map, mapLineups, selectedAgent, setSelectedAgent }),
-        [agents, map, mapLineups, selectedAgent]
+        () => ({ agents, map, mapLineups, mapSetups, selectedAgent, setSelectedAgent }),
+        [agents, map, mapLineups, mapSetups, selectedAgent]
     );
 
     return (

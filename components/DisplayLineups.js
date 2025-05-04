@@ -38,7 +38,6 @@ export default function DisplayLineups({ shouldPlay }) {
                     src={embedUrl}
                     title={`${lineup.ability} – site ${lineup.site}`}
                     className="absolute top-0 left-0 w-full h-full rounded-lg"
-                    frameBorder="0"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowFullScreen
                     onLoad={() => setIsLoading(false)}

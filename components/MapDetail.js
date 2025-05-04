@@ -9,10 +9,9 @@ import Lineups from "@/components/Lineups";
 
 import { Tabs, TabList, Tab, TabPanel } from "react-tabs";
 import "react-tabs/style/react-tabs.css";
+import Setups from "@/components/Setups";
 
-
-
-export default function MapDetail({ map, agents, mapLineups }) {
+export default function MapDetail({ map, agents, mapLineups, mapSetups }) {
     if (agents.length === 0) {
         return (
             <Notice type="error">
@@ -26,19 +25,25 @@ export default function MapDetail({ map, agents, mapLineups }) {
             agents={agents}
             map={map}
             mapLineups={mapLineups}
+            mapSetups={mapSetups}
         >
             <InnerMapDetail />
         </MapProvider>
     );
 }
 function InnerMapDetail() {
-    const { map, selectedAgent } = useMap();
+    const { map, selectedAgent, setSelectedAgent } = useMap();
 
     const image = selectedAgent
         ? selectedAgent.background
         : map.premierBackgroundImage;
+
     const alt = selectedAgent
         ? selectedAgent.displayName
+        : map.displayName;
+
+    const title = selectedAgent
+        ? `${selectedAgent.displayName} - ${map.displayName}`
         : map.displayName;
 
     const className = selectedAgent
@@ -51,13 +56,9 @@ function InnerMapDetail() {
 
     return (
         <Fragment>
-            <Hero
-                image={image}
-                alt={alt}
-                styles={style}
-            >
+            <Hero image={image} alt={alt} styles={style}>
                 <h1 className={className}>
-                    {map.displayName}
+                    {title}
                 </h1>
             </Hero>
 
@@ -66,10 +67,11 @@ function InnerMapDetail() {
                 sm:min-h-[calc(100vh-60px-192px-52px)]
                 md:min-h-[calc(100vh-60px-248px-52px)]"
             >
-
-                <AgentPicker />
-                {selectedAgent && (
-                    <Tabs>
+                    <Tabs
+                        onSelect={() => {
+                            setSelectedAgent(null);
+                        }}
+                    >
                         <TabList className="flex justify-center bg-gradient-to-r from-gray-50 to-gray-100 p-1 rounded-full mb-6 gap-6">
                             {["Lineups", "Setups"].map((label) => (
                                 <Tab key={label}
@@ -82,14 +84,15 @@ function InnerMapDetail() {
                         </TabList>
 
                         <TabPanel>
+                            <AgentPicker type="lineups" />
                             <SelectedAgentLineups />
                         </TabPanel>
                         <TabPanel>
+                            <AgentPicker type="setups" />
                             <SelectedAgentSetups />
                         </TabPanel>
                     </Tabs>
 
-                )}
             </main>
         </Fragment>
     );
@@ -104,19 +107,8 @@ function SelectedAgentLineups() {
 }
 
 function SelectedAgentSetups() {
-    const { selectedAgent, map } = useMap();
+    const { selectedAgent } = useMap();
     if (!selectedAgent) return null;
 
-    return (
-        <div className="space-y-6 mt-10">
-            <Notice type="info">
-                <span className="font-medium">
-
-            A venir...
-                </span>
-            </Notice>
-
-
-        </div>
-    );
+    return <Setups key={selectedAgent.uuid} />;
 }

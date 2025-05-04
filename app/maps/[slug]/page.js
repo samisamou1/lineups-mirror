@@ -1,7 +1,7 @@
 "use server";
 
 import {getValidAgentsForMap, getCompetitiveMaps} from "@/lib/api/valorant";
-import { getLineupsForMap }           from "@/lib/lineups";
+import {getLineupsForMap, getSetupsForMap} from "@/lib/lineups";
 import slugify                        from "slugify";
 import MapDetail from "@/components/MapDetail";
 
@@ -14,6 +14,7 @@ export default async function MapDetailPage({ params }) {
     );
 
     const mapLineups = await getLineupsForMap(map.displayName);
+    const mapSetups = await getSetupsForMap(map.displayName);
 
     const agents = await getValidAgentsForMap(map.displayName);
 
@@ -22,6 +23,7 @@ export default async function MapDetailPage({ params }) {
             map={map}
             agents={agents}
             mapLineups={mapLineups}
+            mapSetups={mapSetups}
         />
     );
 }

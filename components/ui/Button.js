@@ -9,7 +9,7 @@ export default function Button({ children, onClick, className = "" }) {
         rounded-full shadow-lg
         hover:from-blue-600 hover:to-cyan-500
         focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-cyan-300
-        transition-colors
+        transition-colors cursor-pointer
         ${className}
       `}
         >

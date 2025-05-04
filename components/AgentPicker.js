@@ -4,10 +4,11 @@ import React, {Fragment, useMemo, useState} from "react";
 import AgentFilter from "./AgentFilter";
 import {useMap} from "@/components/context/MapContext";
 import AgentList from "@/components/list/AgentList";
-import Image from "next/image";
+import slugify from "slugify";
+import Button from "@/components/ui/Button";
 
-export default function AgentPicker() {
-    const { map, agents,selectedAgent, setSelectedAgent } = useMap();
+export default function AgentPicker({type}) {
+    const { map, agents,selectedAgent, setSelectedAgent, mapLineups, mapSetups } = useMap();
 
     const [selectedRole, setSelectedRole] = useState("All");
 
@@ -17,14 +18,37 @@ export default function AgentPicker() {
                 ? [...agents]
                 : agents.filter((a) => a.role?.displayName === selectedRole);
 
-        return subset.sort((a, b) =>
+        const sorted = subset.sort((a, b) =>
             a.displayName.localeCompare(b.displayName, "en", { sensitivity: "base" })
         );
-    }, [agents, selectedRole]);
 
-    const resetSelectedAgent = () => {
-        setSelectedAgent(null);
+
+        if (type === "lineups") {
+            return sorted.filter((agent) => {
+                const key = agent.displayName.toLowerCase();
+                const list = mapLineups[key];
+                return Array.isArray(list) && list.length > 0;
+            });
+        }
+
+        if (type === "setups") {
+            return sorted.filter((agent) => {
+                const key = agent.displayName.toLowerCase();
+                const list = mapSetups[key];
+                return Array.isArray(list) && list.length > 0;
+            });
+        }
+
+        return sorted;
+
+    }, [agents, mapLineups, mapSetups, selectedRole, type]);
+
+    const showFilteredAgents = () => {
+        {filtered.map((agent) => (
+            <AgentList key={agent.uuid} agent={agent} onHandleSelectedAgent={setSelectedAgent} />
+        ))}
     }
+
 
     return (
         <Fragment>
@@ -33,19 +57,10 @@ export default function AgentPicker() {
                 <div>
                     <div className="flex justify-center mb-10">
 
-                        <button
-                            onClick={resetSelectedAgent}
-                            className="
-              inline-flex items-center
-              px-5 py-2
-              bg-gradient-to-r from-blue-500 to-cyan-400
-              text-white font-semibold text-sm
-              rounded-full shadow-lg
-              hover:from-blue-600 hover:to-cyan-500
-              focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-cyan-300
-              transition-colors
-              cursor-pointer
-            "
+                        <Button
+                            onClick={() => setSelectedAgent(null)}
+                            className="inline-flex"
+
                         >
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
@@ -62,7 +77,7 @@ export default function AgentPicker() {
                                 />
                             </svg>
                             Changer d’agent
-                        </button>
+                        </Button>
 
                     </div>
                 </div>
@@ -72,13 +87,22 @@ export default function AgentPicker() {
                 <div>
                     <AgentFilter key={map.displayName} selectedRole={selectedRole} onSelectedRole={setSelectedRole} />
 
-                    <div className="w-full lg:w-3/4">
-                        <ul className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 xl:grid-cols-8 2xl:grid-cols-12 gap-4">
-                            {filtered.map((agent) => (
-                                <AgentList key={agent.uuid} agent={agent} onHandleSelectedAgent={setSelectedAgent} />
-                            ))}
-                        </ul>
-                    </div>
+                    <ul className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 xl:grid-cols-10 2xl:grid-cols-12 gap-4">
+
+                        {filtered && filtered.length === 0 && (
+                            <div className="col-span-full text-center">
+                                <p className="text-lg font-semibold text-gray-700">
+                                    {type === "lineups" ? "Aucun lineup trouvé" : "Aucun setup trouvé"}
+                                </p>
+                            </div>
+                        )}
+
+                        {filtered && filtered.length !== 0 && filtered.map((agent) => (
+                            <AgentList key={agent.uuid} agent={agent} onHandleSelectedAgent={setSelectedAgent} />
+                        ))}
+
+
+                    </ul>
                 </div>
             )}
         </Fragment>
