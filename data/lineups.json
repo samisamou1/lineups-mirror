@@ -183,5 +183,17 @@
         }
       }
     ]
+  },
+  "icebox": {
+    "viper": [
+      {
+        "id": 1,
+        "site": "B",
+        "side": "Attaque",
+        "ability": "Ultimate",
+        "video": "https://www.youtube.com/watch?v=HKG1CzQTzPA",
+        "description": "Ulti kitchen & B site"
+      }
+    ]
   }
 }
