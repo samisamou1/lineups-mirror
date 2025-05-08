@@ -1,7 +1,8 @@
 "use client";
 
-import React, { Fragment } from "react";
+import React, {Fragment, Suspense} from "react";
 import Hero from "@/components/ui/Hero";
+import Loader from "@/components/ui/Loader";
 import Notice from "@/components/ui/Notice";
 import AgentPicker from "@/components/AgentPicker";
 import { MapProvider, useMap } from "@/components/context/MapContext";
@@ -103,12 +104,20 @@ function SelectedAgentLineups() {
     if (!selectedAgent) return null;
 
     // La key garantit le remontage de Lineups à chaque nouvel agent
-    return <Lineups key={selectedAgent.uuid} />;
+    return (
+        <Suspense fallback={<Loader text="Chargement des lineups..." />}>
+            <Lineups key={selectedAgent.uuid} />
+        </Suspense>
+    );
 }
 
 function SelectedAgentSetups() {
     const { selectedAgent } = useMap();
     if (!selectedAgent) return null;
 
-    return <Setups key={selectedAgent.uuid} />;
+    return (
+        <Suspense fallback={<Loader text="Chargement des setups..." />}>
+            <Setups key={selectedAgent.uuid} />
+        </Suspense>
+    );
 }

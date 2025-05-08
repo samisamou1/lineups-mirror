@@ -2,67 +2,67 @@
   "pages": {
     "/_not-found/page": [
       "static/chunks/webpack-46c167904ae62fa1.js",
-      "static/chunks/4bd1b696-949528373f925410.js",
-      "static/chunks/684-b28fde298df9b63a.js",
+      "static/chunks/4bd1b696-8453d55469c7f353.js",
+      "static/chunks/684-d4f5aef692900bc1.js",
       "static/chunks/main-app-d763b1b1d6c746bc.js",
-      "static/chunks/app/_not-found/page-9323410865d62f25.js"
+      "static/chunks/app/_not-found/page-8e52dd5fe5af6fe9.js"
     ],
     "/layout": [
       "static/chunks/webpack-46c167904ae62fa1.js",
-      "static/chunks/4bd1b696-949528373f925410.js",
-      "static/chunks/684-b28fde298df9b63a.js",
+      "static/chunks/4bd1b696-8453d55469c7f353.js",
+      "static/chunks/684-d4f5aef692900bc1.js",
       "static/chunks/main-app-d763b1b1d6c746bc.js",
       "static/css/5f95316dcbd2f94f.css",
-      "static/chunks/874-6c88808411cfb060.js",
-      "static/chunks/app/layout-ee25bd118d78d187.js"
+      "static/chunks/874-0cf9e918caf0800c.js",
+      "static/chunks/app/layout-bf83c508aab3e4a3.js"
     ],
     "/page": [
       "static/chunks/webpack-46c167904ae62fa1.js",
-      "static/chunks/4bd1b696-949528373f925410.js",
-      "static/chunks/684-b28fde298df9b63a.js",
+      "static/chunks/4bd1b696-8453d55469c7f353.js",
+      "static/chunks/684-d4f5aef692900bc1.js",
       "static/chunks/main-app-d763b1b1d6c746bc.js",
-      "static/chunks/667-792da7d8a945f818.js",
-      "static/chunks/874-6c88808411cfb060.js",
+      "static/chunks/667-9f930618d015134c.js",
+      "static/chunks/874-0cf9e918caf0800c.js",
       "static/chunks/206-309e7432c5332466.js",
-      "static/chunks/app/page-0adf4e62473680c1.js"
+      "static/chunks/app/page-23f79124cc3d7268.js"
     ],
     "/maps/loading": [
       "static/chunks/webpack-46c167904ae62fa1.js",
-      "static/chunks/4bd1b696-949528373f925410.js",
-      "static/chunks/684-b28fde298df9b63a.js",
+      "static/chunks/4bd1b696-8453d55469c7f353.js",
+      "static/chunks/684-d4f5aef692900bc1.js",
       "static/chunks/main-app-d763b1b1d6c746bc.js",
       "static/chunks/app/maps/loading-443b05b57fff83da.js"
     ],
     "/maps/[slug]/layout": [
       "static/chunks/webpack-46c167904ae62fa1.js",
-      "static/chunks/4bd1b696-949528373f925410.js",
-      "static/chunks/684-b28fde298df9b63a.js",
+      "static/chunks/4bd1b696-8453d55469c7f353.js",
+      "static/chunks/684-d4f5aef692900bc1.js",
       "static/chunks/main-app-d763b1b1d6c746bc.js",
       "static/chunks/app/maps/[slug]/layout-faca92212360f413.js"
     ],
     "/maps/[slug]/error": [
       "static/chunks/webpack-46c167904ae62fa1.js",
-      "static/chunks/4bd1b696-949528373f925410.js",
-      "static/chunks/684-b28fde298df9b63a.js",
+      "static/chunks/4bd1b696-8453d55469c7f353.js",
+      "static/chunks/684-d4f5aef692900bc1.js",
       "static/chunks/main-app-d763b1b1d6c746bc.js",
       "static/chunks/app/maps/[slug]/error-3a25067a38aaee72.js"
     ],
     "/maps/[slug]/loading": [
       "static/chunks/webpack-46c167904ae62fa1.js",
-      "static/chunks/4bd1b696-949528373f925410.js",
-      "static/chunks/684-b28fde298df9b63a.js",
+      "static/chunks/4bd1b696-8453d55469c7f353.js",
+      "static/chunks/684-d4f5aef692900bc1.js",
       "static/chunks/main-app-d763b1b1d6c746bc.js",
       "static/chunks/app/maps/[slug]/loading-14e5f9b56ffb8fcc.js"
     ],
     "/maps/[slug]/page": [
       "static/chunks/webpack-46c167904ae62fa1.js",
-      "static/chunks/4bd1b696-949528373f925410.js",
-      "static/chunks/684-b28fde298df9b63a.js",
+      "static/chunks/4bd1b696-8453d55469c7f353.js",
+      "static/chunks/684-d4f5aef692900bc1.js",
       "static/chunks/main-app-d763b1b1d6c746bc.js",
       "static/css/756fa5f498ddee2f.css",
-      "static/chunks/667-792da7d8a945f818.js",
-      "static/chunks/962-64acdd8387c88294.js",
-      "static/chunks/app/maps/[slug]/page-62993af0f1fd17ce.js"
+      "static/chunks/667-9f930618d015134c.js",
+      "static/chunks/962-494413e877810e5a.js",
+      "static/chunks/app/maps/[slug]/page-7f52799c6661d72d.js"
     ]
   }
 }

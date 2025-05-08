@@ -42,6 +42,20 @@
           "from": "Site B",
           "landing": "Main A"
         }
+      },
+      {
+        "id": 4,
+        "site": "A",
+        "side": "Attaque",
+        "ability": "Shock Dart",
+        "video": "https://www.youtube.com/watch?v=pSMy4m7Yjnc",
+        "description": "Anti trappe cypher sur A",
+        "technique": {
+          "bounces": 1,
+          "charge": "3",
+          "from": "Lobby A",
+          "landing": "Main A"
+        }
       }
     ],
     "killjoy": [
