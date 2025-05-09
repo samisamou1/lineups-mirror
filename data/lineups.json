@@ -208,6 +208,22 @@
         "video": "https://www.youtube.com/watch?v=HKG1CzQTzPA",
         "description": "Ulti kitchen & B site"
       }
+    ],
+    "sova": [
+      {
+        "id": 1,
+        "site": "B",
+        "side": "Défense",
+        "ability": "Recon Bolt",
+        "video": "https://www.youtube.com/watch?v=zO8io7jjcIc",
+        "description": "Prise d'info rapide Lobby B",
+        "technique": {
+          "bounces": 0,
+          "charge": "full",
+          "from": "Boiler",
+          "landing": "Lobby B"
+        }
+      }
     ]
   },
   "sunset": {
@@ -219,6 +235,18 @@
         "ability": "Cage",
         "video": "https://www.youtube.com/watch?v=iQe8criUHqo",
         "description": "One Way depuis plateau pour main B"
+      }
+    ]
+  },
+  "bind": {
+    "viper": [
+      {
+        "id": 1,
+        "site": "A",
+        "side": "Défense",
+        "ability": "Poison Cloud",
+        "video": "https://www.youtube.com/watch?v=YXJ4ck9R0EI",
+        "description": "One Way lamps A"
       }
     ]
   }

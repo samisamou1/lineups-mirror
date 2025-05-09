@@ -33,7 +33,10 @@ export default function MapDetail({ map, agents, mapLineups, mapSetups }) {
     );
 }
 function InnerMapDetail() {
-    const { map, selectedAgent, setSelectedAgent } = useMap();
+    const { map, mapLineups, mapSetups, selectedAgent, setSelectedAgent } = useMap();
+
+    const defaultTabIndex =
+        Object.keys(mapLineups).length === 0 && Object.keys(mapSetups).length > 0 ? 1 : 0;
 
     const image = selectedAgent
         ? selectedAgent.background
@@ -69,6 +72,7 @@ function InnerMapDetail() {
                 md:min-h-[calc(100vh-60px-248px-52px)]"
             >
                     <Tabs
+                        defaultIndex={defaultTabIndex}
                         onSelect={() => {
                             setSelectedAgent(null);
                         }}

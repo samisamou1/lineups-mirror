@@ -1,7 +1,7 @@
 "use client";
 import {createContext, useContext, useMemo, useState} from "react";
 
-const MapContext = createContext();
+const MapContext = createContext(null);
 
 export function MapProvider({ children, agents, map, mapLineups, mapSetups }) {
 
