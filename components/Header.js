@@ -6,6 +6,22 @@ const Header = () => {
             <h1 className="text-xl font-bold">
                 <Link href="/">UwU Maps</Link>
             </h1>
+
+            {/*
+            <nav>
+                <ul className="flex space-x-4">
+                    <li>
+                        <Link href="/maps">Maps</Link>
+                    </li>
+                    <li>
+                        <Link href="/agents">Agents</Link>
+                    </li>
+                    <li>
+                        <Link href="/contribute">Contribuer</Link>
+                    </li>
+                </ul>
+            </nav>
+            */}
         </header>
     );
 };

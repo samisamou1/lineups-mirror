@@ -3,7 +3,12 @@
   "config": {
     "env": {
       "VALO_API_BASE": "https://valorant-api.com/v1",
-      "NEXT_PUBLIC_SITE_URL": "http://localhost:3000/"
+      "NEXT_PUBLIC_SITE_URL": "http://localhost:3000/",
+      "SMTP_HOST": "lineups.samisamou.fr",
+      "SMTP_PORT": "465",
+      "SMTP_USER": "no-reply@lineups.samisamou.fr",
+      "SMTP_PASS": "ugN4J}qdg7x8",
+      "SMTP_FROM": "\"UwU LineupLab\" <no-reply@lineups.samisamou.fr>"
     },
     "webpack": null,
     "eslint": {

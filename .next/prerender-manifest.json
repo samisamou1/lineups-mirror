@@ -30,6 +30,30 @@
         "x-next-revalidate-tag-token"
       ]
     },
+    "/contribute": {
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "Next-Action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        }
+      ],
+      "initialRevalidateSeconds": false,
+      "srcRoute": "/contribute",
+      "dataRoute": "/contribute.rsc",
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
     "/": {
       "experimentalBypassFor": [
         {
@@ -59,8 +83,8 @@
   "dynamicRoutes": {},
   "notFoundRoutes": [],
   "preview": {
-    "previewModeId": "9200fd69e837a13a8ff1b41f233db008",
-    "previewModeSigningKey": "012b4ea7ec76f480d847a142b0cc257ac0bae32bda28350d8c94eabe09563ecc",
-    "previewModeEncryptionKey": "8be6050af7d2ab88ff3fd8c26d0f11229e632d110920ab4b17daea64cedeb2df"
+    "previewModeId": "9a5f050b7795b10088dcc2b07342b9d5",
+    "previewModeSigningKey": "ea47e740109160f8387d7229d4d52db840969f2c80b7f42f2e5e67f4284f47f3",
+    "previewModeEncryptionKey": "65ab3f6e74efcc27bfcfa6402c0d11a5f1fcd448d2b84f3a0ef95ee63aacaad1"
   }
 }

@@ -37,6 +37,12 @@
       "namedRegex": "^/_not\\-found(?:/)?$"
     },
     {
+      "page": "/contribute",
+      "regex": "^/contribute(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/contribute(?:/)?$"
+    },
+    {
       "page": "/favicon.ico",
       "regex": "^/favicon\\.ico(?:/)?$",
       "routeKeys": {},

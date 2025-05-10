@@ -1,0 +1,95 @@
+"use client";
+
+import { useState } from "react";
+import Button from "@/components/ui/Button";
+
+export default function Contribute() {
+    const [videos, setVideos] = useState("");
+    const [message, setMessage] = useState("");
+    const [status, setStatus] = useState(null);
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        setStatus("loading");
+
+        // Un lien par ligne
+        const list = videos
+            .split("\n")
+            .map((v) => v.trim())
+            .filter(Boolean);
+
+        try {
+            const res = await fetch("/api/contribute", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ videos: list, message }),
+            });
+            const json = await res.json();
+
+            if (res.ok && json.ok) {
+                setStatus("success");
+                setVideos("");
+                setMessage("");
+            } else {
+                throw new Error(json.error || "Erreur inconnue");
+            }
+        } catch (err) {
+            console.error(err);
+            setStatus("error");
+        }
+    };
+
+    return (
+        <form
+            onSubmit={handleSubmit}
+            className="max-w-xl mx-auto space-y-6 p-6 bg-white rounded-lg shadow"
+        >
+            <h2 className="text-2xl font-bold">Proposer une lineup</h2>
+
+            <div>
+                <label htmlFor="videos" className="block font-medium mb-1">
+                    Liens vidéos <small>(un par ligne)</small>
+                </label>
+                <textarea
+                    id="videos"
+                    rows={4}
+                    value={videos}
+                    onChange={(e) => setVideos(e.target.value)}
+                    className="w-full border rounded p-2"
+                    placeholder="https://www.youtube.com/watch?v=…"
+                    required
+                />
+            </div>
+
+            <div>
+                <label htmlFor="message" className="block font-medium mb-1">
+                    Votre résumé / description
+                </label>
+                <textarea
+                    id="message"
+                    rows={5}
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    className="w-full border rounded p-2"
+                    placeholder="Expliquez brièvement votre lineup…"
+                    required
+                />
+            </div>
+
+            <Button
+                type="submit"
+                disabled={status === "loading"}
+                className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 disabled:opacity-50"
+            >
+                {status === "loading" ? "Envoi…" : "Envoyer ma proposition"}
+            </Button>
+
+            {status === "success" && (
+                <p className="text-green-600">Merci ! Votre lineup a bien été soumise.</p>
+            )}
+            {status === "error" && (
+                <p className="text-red-600">Une erreur est survenue, réessayez.</p>
+            )}
+        </form>
+    );
+}

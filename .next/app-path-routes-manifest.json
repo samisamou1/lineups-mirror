@@ -1,6 +1,8 @@
 {
   "/_not-found/page": "/_not-found",
+  "/api/contribute/route": "/api/contribute",
   "/favicon.ico/route": "/favicon.ico",
+  "/contribute/page": "/contribute",
   "/page": "/",
   "/maps/[slug]/page": "/maps/[slug]"
 }

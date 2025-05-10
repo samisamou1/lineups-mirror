@@ -12,9 +12,23 @@
       "static/chunks/4bd1b696-8453d55469c7f353.js",
       "static/chunks/684-d4f5aef692900bc1.js",
       "static/chunks/main-app-d763b1b1d6c746bc.js",
-      "static/css/5f95316dcbd2f94f.css",
+      "static/css/bdf4ebb7c68779ab.css",
       "static/chunks/874-0cf9e918caf0800c.js",
       "static/chunks/app/layout-bf83c508aab3e4a3.js"
+    ],
+    "/api/contribute/route": [
+      "static/chunks/webpack-46c167904ae62fa1.js",
+      "static/chunks/4bd1b696-8453d55469c7f353.js",
+      "static/chunks/684-d4f5aef692900bc1.js",
+      "static/chunks/main-app-d763b1b1d6c746bc.js",
+      "static/chunks/app/api/contribute/route-487b66355dabb815.js"
+    ],
+    "/contribute/page": [
+      "static/chunks/webpack-46c167904ae62fa1.js",
+      "static/chunks/4bd1b696-8453d55469c7f353.js",
+      "static/chunks/684-d4f5aef692900bc1.js",
+      "static/chunks/main-app-d763b1b1d6c746bc.js",
+      "static/chunks/app/contribute/page-f740375e33ec4084.js"
     ],
     "/page": [
       "static/chunks/webpack-46c167904ae62fa1.js",
@@ -31,14 +45,14 @@
       "static/chunks/4bd1b696-8453d55469c7f353.js",
       "static/chunks/684-d4f5aef692900bc1.js",
       "static/chunks/main-app-d763b1b1d6c746bc.js",
-      "static/chunks/app/maps/loading-443b05b57fff83da.js"
+      "static/chunks/app/maps/loading-059d084be8159ae3.js"
     ],
     "/maps/[slug]/layout": [
       "static/chunks/webpack-46c167904ae62fa1.js",
       "static/chunks/4bd1b696-8453d55469c7f353.js",
       "static/chunks/684-d4f5aef692900bc1.js",
       "static/chunks/main-app-d763b1b1d6c746bc.js",
-      "static/chunks/app/maps/[slug]/layout-faca92212360f413.js"
+      "static/chunks/app/maps/[slug]/layout-a3053da2ea6a6887.js"
     ],
     "/maps/[slug]/error": [
       "static/chunks/webpack-46c167904ae62fa1.js",
@@ -52,7 +66,7 @@
       "static/chunks/4bd1b696-8453d55469c7f353.js",
       "static/chunks/684-d4f5aef692900bc1.js",
       "static/chunks/main-app-d763b1b1d6c746bc.js",
-      "static/chunks/app/maps/[slug]/loading-14e5f9b56ffb8fcc.js"
+      "static/chunks/app/maps/[slug]/loading-1771e4f54345810c.js"
     ],
     "/maps/[slug]/page": [
       "static/chunks/webpack-46c167904ae62fa1.js",
