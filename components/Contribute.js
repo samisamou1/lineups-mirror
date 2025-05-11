@@ -7,10 +7,14 @@ export default function Contribute() {
     const [videos, setVideos] = useState("");
     const [message, setMessage] = useState("");
     const [status, setStatus] = useState(null);
+    const [errorMessage, setErrorMessage] = useState("");
+    const [responseDebug, setResponseDebug] = useState(null);
 
     const handleSubmit = async (e) => {
         e.preventDefault();
         setStatus("loading");
+        setErrorMessage("");
+        setResponseDebug(null);
 
         // Un lien par ligne
         const list = videos
@@ -25,16 +29,19 @@ export default function Contribute() {
                 body: JSON.stringify({ videos: list, message }),
             });
             const json = await res.json();
+            setResponseDebug(json);
 
             if (res.ok && json.ok) {
                 setStatus("success");
                 setVideos("");
                 setMessage("");
             } else {
-                throw new Error(json.error || "Erreur inconnue");
+                setErrorMessage(json.error || "Erreur inconnue");
+                setStatus("error");
             }
         } catch (err) {
-            console.error(err);
+            console.error("Fetch Error:", err);
+            setErrorMessage(err.message);
             setStatus("error");
         }
     };
@@ -84,11 +91,26 @@ export default function Contribute() {
                 {status === "loading" ? "Envoi…" : "Envoyer ma proposition"}
             </Button>
 
+            {/* Messages de retour */}
             {status === "success" && (
-                <p className="text-green-600">Merci ! Votre lineup a bien été soumise.</p>
+                <p className="text-green-600">
+                    🎉 Merci ! Votre lineup a bien été soumise.
+                </p>
             )}
             {status === "error" && (
-                <p className="text-red-600">Une erreur est survenue, réessayez.</p>
+                <p className="text-red-600">
+                    ❌ Une erreur est survenue : {errorMessage}
+                </p>
+            )}
+
+            {/* Debug JSON brut */}
+            {responseDebug && (
+                <details className="mt-4 p-2 bg-gray-100 rounded">
+                    <summary className="cursor-pointer font-medium">Voir debug response</summary>
+                    <pre className="text-xs overflow-auto">
+            {JSON.stringify(responseDebug, null, 2)}
+          </pre>
+                </details>
             )}
         </form>
     );

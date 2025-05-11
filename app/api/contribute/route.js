@@ -5,6 +5,8 @@ export async function POST(req) {
     try {
         const { videos, message } = await req.json();
 
+        console.log(message)
+
         // ⚠️ Assurez-vous que ces vars existent
         const transporter = nodemailer.createTransport({
             host: process.env.SMTP_HOST,
@@ -15,6 +17,13 @@ export async function POST(req) {
                 pass: process.env.SMTP_PASS,
             },
         });
+
+        try {
+            await transporter.verify();
+            console.log("✅ Connexion SMTP OK");
+        } catch (err) {
+            console.error("❌ Échec de la connexion SMTP :", err);
+        }
 
         await transporter.sendMail({
             from: process.env.SMTP_FROM,
