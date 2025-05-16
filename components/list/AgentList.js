@@ -1,44 +1,42 @@
-import Image from "next/image";
+// components/list/AgentList.jsx
+"use client";
 
-const AgentList = ({agent, onHandleSelectedAgent}) => {
+import Link from "next/link";
+import AgentCard from "@/components/card/AgentCard";
+import slugify from "slugify";
 
-    const handleSelect = (agent) => {
-        onHandleSelectedAgent(agent);
-    }
+export default function AgentList({ agent, onSelect }) {
+    const slug = slugify(agent.displayName, { lower: true, strict: true });
+
+    // S’il y a une fonction onSelect, on est en mode « sélection »,
+    // sinon on passe en mode « navigation »
+    const isSelectMode = typeof onSelect === "function";
+
+    const handleClick = () => {
+        if (agent.isEmpty) return;
+        onSelect(agent);
+    };
 
     return (
         <li
             key={agent.uuid}
-            className="relative rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 group cursor-pointer"
-            onClick={() => handleSelect(agent)}
+            className={`
+        relative rounded-2xl shadow-md overflow-hidden
+        hover:shadow-xl transition-shadow duration-300 group
+        ${agent.isEmpty ? "opacity-50" : isSelectMode ? "cursor-pointer" : ""}
+      `}
+            onClick={isSelectMode ? handleClick : undefined}
         >
-            <div className="relative aspect-square w-full mx-auto">
-                <Image
-                    src={agent.displayIcon}
-                    alt={agent.displayName}
-                    fill
-                    priority
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover transition-transform duration-300 group-hover:scale-105"
-                />
 
-                <div
-                    className="absolute inset-0 group-hover:backdrop-brightness-75 transition duration-300 flex items-center justify-center">
-                  <span
-                      className="text-white text-lg font-semibold opacity-0 group-hover:opacity-100 transition duration-300">
-                    {agent.displayName}
-                  </span>
-                </div>
-
-                {agent.role && (
-                    <span
-                        className="absolute top-2 left-2 bg-white text-black text-xs font-bold px-2 py-1 rounded shadow opacity-0 group-hover:opacity-100 transition duration-300">
-                        {agent.role.displayName}
-                      </span>
-                )}
-            </div>
+            {agent.isEmpty ? (
+                <AgentCard agent={agent} />
+            ) : isSelectMode ? (
+                <AgentCard agent={agent} />
+            ) : (
+                <Link href={`/agents/${slug}`} className="block h-full w-full">
+                    <AgentCard agent={agent} />
+                </Link>
+            )}
         </li>
-    )
+    );
 }
-
-export default AgentList;

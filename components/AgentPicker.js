@@ -43,12 +43,6 @@ export default function AgentPicker({type}) {
 
     }, [agents, mapLineups, mapSetups, selectedRole, type]);
 
-    const showFilteredAgents = () => {
-        {filtered.map((agent) => (
-            <AgentList key={agent.uuid} agent={agent} onHandleSelectedAgent={setSelectedAgent} />
-        ))}
-    }
-
 
     return (
         <Fragment>
@@ -98,9 +92,8 @@ export default function AgentPicker({type}) {
                         )}
 
                         {filtered && filtered.length !== 0 && filtered.map((agent) => (
-                            <AgentList key={agent.uuid} agent={agent} onHandleSelectedAgent={setSelectedAgent} />
+                            <AgentList key={agent.uuid} agent={agent} onSelect={setSelectedAgent} />
                         ))}
-
 
                     </ul>
                 </div>

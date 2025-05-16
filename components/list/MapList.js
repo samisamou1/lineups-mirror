@@ -1,47 +1,43 @@
+"use client";
+
 import Link from "next/link";
-import Image from "next/image";
 import slugify from "slugify";
+import MapCard from "@/components/card/MapCard";
 
-export default function MapList({ mapData })  {
+export default function MapList({ map, onSelect }) {
 
-    const slug = slugify(mapData.displayName, { lower: true, strict: true });
+    const slug = slugify(map.displayName, { lower: true, strict: true });
+
+
+    // S’il y a une fonction onSelect, on est en mode « sélection »,
+    // sinon on passe en mode « navigation »
+    const isSelectMode = typeof onSelect === "function";
+
+    const handleClick = () => {
+        if (map.isEmpty) return;
+        onSelect(map);
+    };
 
     return (
-        <li className={`relative rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 h-40 sm:h-48 ${mapData.isEmpty ? "opacity-50" : ""}`}>
-            {mapData.isEmpty ? (
-                <div className="relative h-full w-full">
-                    <Image
-                        src={mapData.splash}
-                        alt={mapData.displayName}
-                        fill
-                        priority
-                        sizes="(max-width: 768px) 100vw, 50vw"
-                        className="object-cover"
-                    />
-                    <h2 className="absolute inset-0 flex items-center justify-center text-white text-2xl font-bold">
-                        {mapData.displayName}
-                    </h2>
-                </div>
+        <li
+            key={map.uuid}
+            className={`
+        relative rounded-2xl shadow-md overflow-hidden
+        hover:shadow-xl transition-shadow duration-300
+        h-40 sm:h-48
+        ${map.isEmpty ? "opacity-50" : isSelectMode ? "cursor-pointer" : ""}
+      `}
+            onClick={isSelectMode ? handleClick : undefined}
+        >
+            {map.isEmpty ? (
+                <MapCard map={map} />
+            ) : isSelectMode ? (
+                <MapCard map={map} />
             ) : (
                 <Link href={`/maps/${slug}`} className="block h-full w-full">
-                    <div className="relative h-full w-full">
-                        <Image
-                            src={mapData.splash}
-                            alt={mapData.displayName}
-                            fill
-                            priority
-                            sizes="(max-width: 768px) 100vw, 50vw"
-                            className="object-cover"
-                        />
-                        <h2 className="absolute inset-0 flex items-center justify-center text-white text-2xl font-bold">
-                            {mapData.displayName}
-                        </h2>
-                    </div>
+                    <MapCard map={map} />
                 </Link>
             )}
-
         </li>
-    )
+    );
 }
-
-

@@ -30,6 +30,56 @@
         "x-next-revalidate-tag-token"
       ]
     },
+    "/agents": {
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "Next-Action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        }
+      ],
+      "initialRevalidateSeconds": 3600,
+      "initialExpireSeconds": 31536000,
+      "srcRoute": "/agents",
+      "dataRoute": "/agents.rsc",
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
+    "/maps": {
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "Next-Action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        }
+      ],
+      "initialRevalidateSeconds": 3600,
+      "initialExpireSeconds": 31536000,
+      "srcRoute": "/maps",
+      "dataRoute": "/maps.rsc",
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
     "/contribute": {
       "experimentalBypassFor": [
         {
@@ -66,8 +116,7 @@
           "value": "multipart/form-data;.*"
         }
       ],
-      "initialRevalidateSeconds": 3600,
-      "initialExpireSeconds": 31536000,
+      "initialRevalidateSeconds": false,
       "srcRoute": "/",
       "dataRoute": "/index.rsc",
       "allowHeader": [
@@ -83,8 +132,8 @@
   "dynamicRoutes": {},
   "notFoundRoutes": [],
   "preview": {
-    "previewModeId": "e92d560cfa2f582a6c7ca580153427e9",
-    "previewModeSigningKey": "7ab658a96a57955ba08f63336f7fbe727c461faa5196a7b8442aded9958cf7f5",
-    "previewModeEncryptionKey": "e4bf70ad31d539e097235ec15f1fe075c3878c780350f00671294e3281343c8b"
+    "previewModeId": "fa277a6f207480549469ca67d8ab5a03",
+    "previewModeSigningKey": "43537f6a9ff0cb90e304eac12d1a2e0a52f524010e903db1f3eeb76b8a8bea01",
+    "previewModeEncryptionKey": "c374e027afe1e13faa591b08e2beb5b39cc2a6a920a240624e8a0b01ad6f1e05"
   }
 }

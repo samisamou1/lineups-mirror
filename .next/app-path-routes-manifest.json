@@ -1,8 +1,11 @@
 {
-  "/_not-found/page": "/_not-found",
   "/api/contribute/route": "/api/contribute",
+  "/_not-found/page": "/_not-found",
   "/favicon.ico/route": "/favicon.ico",
-  "/contribute/page": "/contribute",
+  "/agents/[slug]/page": "/agents/[slug]",
+  "/agents/page": "/agents",
+  "/maps/page": "/maps",
   "/page": "/",
+  "/contribute/page": "/contribute",
   "/maps/[slug]/page": "/maps/[slug]"
 }

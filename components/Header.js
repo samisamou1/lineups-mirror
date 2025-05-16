@@ -7,7 +7,6 @@ const Header = () => {
                 <Link href="/">UwU Maps</Link>
             </h1>
 
-            {/*
             <nav>
                 <ul className="flex space-x-4">
                     <li>
@@ -21,7 +20,6 @@ const Header = () => {
                     </li>
                 </ul>
             </nav>
-            */}
         </header>
     );
 };
