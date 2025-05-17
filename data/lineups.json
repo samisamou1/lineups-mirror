@@ -156,6 +156,21 @@
           "Course": "Oui"
         }
       }
+    ],
+    "vyse": [
+      {
+        "id": 1,
+        "site": "A",
+        "side": "Attaque",
+        "ability": "Razorvine",
+        "video": "https://www.youtube.com/watch?v=eOW_1ikcPhM",
+        "description": "Razorvine pour le heaven A",
+        "technique": {
+          "from": "Lobby A",
+          "landing": "Heaven A",
+          "jump": "Non"
+        }
+      }
     ]
   },
   "split": {
@@ -206,6 +221,20 @@
         "technique": {
           "from": "Heaven A",
           "landing": "Main A"
+        }
+      }
+    ],
+    "kayo": [
+      {
+        "id": 1,
+        "site": "A",
+        "side": "Attaque",
+        "ability": "ZERO/point",
+        "video": "https://www.youtube.com/watch?v=rbZz0qaGbRQ",
+        "description": "Reveal A site",
+        "technique": {
+          "from": "A Lobby",
+          "landing": "A site"
         }
       }
     ]

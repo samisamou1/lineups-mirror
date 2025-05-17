@@ -4,12 +4,13 @@ import {useSetupFilters} from "@/components/hook/useSetupFilters";
 import SetupsFilter from "@/components/SetupsFilter";
 import SetupList from "@/components/list/SetupList";
 import {useAgent} from "@/components/context/AgentContext";
+import slugify from "slugify";
 
 export default function Setups2() {
     const { Setups, selectedMap, agent, selectedAgent  } = useAgent();
     const ALL = "Tout";
 
-    const mapSetups = Setups[selectedMap.displayName.toLowerCase()];
+    const mapSetups = Setups[slugify(selectedMap.displayName, { lower: true, strict: true })];
 
     const {
         sides, sites, filteredSetups,

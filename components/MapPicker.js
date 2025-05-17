@@ -13,6 +13,8 @@ import {forEach} from "lodash";
 export default function MapPicker({type}) {
     const { agent, maps, agentLineups, agentSetups, selectedMap, setSelectedMap } = useAgent();
 
+    console.log(agent)
+
     const filtered = useMemo(() => {
 
         const sorted = maps.sort((a, b) =>
@@ -20,22 +22,22 @@ export default function MapPicker({type}) {
         );
 
         if (type === "lineups" && agent) {
-            const agentName = agent.displayName.toLowerCase();
+            const agentName = slugify(agent.displayName, { lower: true, strict: true })
             const mapsWithLineups = agentLineups
-                .filter((entry) => entry.agentName.toLowerCase() === agentName)
-                .map((entry) => entry.map.toLowerCase());
+                .filter((entry) => slugify(entry.agentName, { lower: true, strict: true }) === agentName)
+                .map((entry) => slugify(entry.map, { lower: true, strict: true }));
             return sorted.filter((map) =>
-                mapsWithLineups.includes(map.displayName.toLowerCase())
+                mapsWithLineups.includes(slugify(map.displayName, { lower: true, strict: true }))
             );
         }
 
         if (type === "setups" && agent) {
-            const agentName = agent.displayName.toLowerCase();
+            const agentName = slugify(agent.displayName, { lower: true, strict: true })
             const mapsWithSetups = agentSetups
-                .filter((entry) => entry.agentName.toLowerCase() === agentName)
-                .map((entry) => entry.map.toLowerCase());
+                .filter((entry) => slugify(entry.agentName, { lower: true, strict: true }) === agentName)
+                .map((entry) => slugify(entry.map, { lower: true, strict: true }));
             return sorted.filter((map) =>
-                mapsWithSetups.includes(map.displayName.toLowerCase())
+                mapsWithSetups.includes(slugify(map.displayName, { lower: true, strict: true }))
             );
         }
 

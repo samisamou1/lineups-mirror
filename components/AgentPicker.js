@@ -25,7 +25,7 @@ export default function AgentPicker({type}) {
 
         if (type === "lineups") {
             return sorted.filter((agent) => {
-                const key = agent.displayName.toLowerCase();
+                const key = slugify(agent.displayName, { lower: true, strict: true })
                 const list = mapLineups[key];
                 return Array.isArray(list) && list.length > 0;
             });
@@ -33,7 +33,7 @@ export default function AgentPicker({type}) {
 
         if (type === "setups") {
             return sorted.filter((agent) => {
-                const key = agent.displayName.toLowerCase();
+                const key = slugify(agent.displayName, { lower: true, strict: true })
                 const list = mapSetups[key];
                 return Array.isArray(list) && list.length > 0;
             });
@@ -42,6 +42,8 @@ export default function AgentPicker({type}) {
         return sorted;
 
     }, [agents, mapLineups, mapSetups, selectedRole, type]);
+
+    console.log(filtered)
 
 
     return (

@@ -5,12 +5,13 @@ import {useMap} from "@/components/context/MapContext";
 import {useLineupFilters} from "@/components/hook/useLineupFilters";
 import LineupsFilter from "@/components/LineupsFilter";
 import {useAgent} from "@/components/context/AgentContext";
+import slugify from "slugify";
 
 export default function Lineups2() {
     const { Lineups, selectedMap, agent } = useAgent();
     const ALL = "Tout";
 
-    const mapLineups = Lineups[selectedMap.displayName.toLowerCase()];
+    const mapLineups = Lineups[slugify(selectedMap.displayName, { lower: true, strict: true })];
 
 
     const {

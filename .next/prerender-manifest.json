@@ -30,7 +30,7 @@
         "x-next-revalidate-tag-token"
       ]
     },
-    "/agents": {
+    "/maps": {
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -44,32 +44,8 @@
       ],
       "initialRevalidateSeconds": 3600,
       "initialExpireSeconds": 31536000,
-      "srcRoute": "/agents",
-      "dataRoute": "/agents.rsc",
-      "allowHeader": [
-        "host",
-        "x-matched-path",
-        "x-prerender-revalidate",
-        "x-prerender-revalidate-if-generated",
-        "x-next-revalidated-tags",
-        "x-next-revalidate-tag-token"
-      ]
-    },
-    "/": {
-      "experimentalBypassFor": [
-        {
-          "type": "header",
-          "key": "Next-Action"
-        },
-        {
-          "type": "header",
-          "key": "content-type",
-          "value": "multipart/form-data;.*"
-        }
-      ],
-      "initialRevalidateSeconds": false,
-      "srcRoute": "/",
-      "dataRoute": "/index.rsc",
+      "srcRoute": "/maps",
+      "dataRoute": "/maps.rsc",
       "allowHeader": [
         "host",
         "x-matched-path",
@@ -103,7 +79,31 @@
         "x-next-revalidate-tag-token"
       ]
     },
-    "/maps": {
+    "/": {
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "Next-Action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        }
+      ],
+      "initialRevalidateSeconds": false,
+      "srcRoute": "/",
+      "dataRoute": "/index.rsc",
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
+    "/agents": {
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -117,8 +117,8 @@
       ],
       "initialRevalidateSeconds": 3600,
       "initialExpireSeconds": 31536000,
-      "srcRoute": "/maps",
-      "dataRoute": "/maps.rsc",
+      "srcRoute": "/agents",
+      "dataRoute": "/agents.rsc",
       "allowHeader": [
         "host",
         "x-matched-path",
@@ -132,8 +132,8 @@
   "dynamicRoutes": {},
   "notFoundRoutes": [],
   "preview": {
-    "previewModeId": "0316c90b0d456473d8e029e8f5a00151",
-    "previewModeSigningKey": "a6a7fc722845ca2a94fc370a1a13e3b6178b1802fe407c9c02402362529473fd",
-    "previewModeEncryptionKey": "5333c168ce158b24d2fee959d9a2057f5b2019d620550167ed4d3ae6ad28ac68"
+    "previewModeId": "72d778d8f77e16c5cadd45a85d90ac28",
+    "previewModeSigningKey": "e7d838303a6283150be6a27673f160e9e0b0197d17447c1583ccf717aa4372cf",
+    "previewModeEncryptionKey": "b6b3db41e595913bd82f95fa8ab81776a292791ea0ce18a6e0605589c4d91daf"
   }
 }
