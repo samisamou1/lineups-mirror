@@ -1,26 +1,26 @@
 "use client";
 
-import {useMap} from "@/components/context/MapContext";
 import {useSetupFilters} from "@/components/hook/useSetupFilters";
 import SetupsFilter from "@/components/SetupsFilter";
 import SetupList from "@/components/list/SetupList";
+import {useAgent} from "@/components/context/AgentContext";
 
 export default function Setups2() {
-    const { mapSetups, selectedAgent } = useMap();
-
+    const { Setups, selectedMap, agent, selectedAgent  } = useAgent();
     const ALL = "Tout";
+
+    const mapSetups = Setups[selectedMap.displayName.toLowerCase()];
 
     const {
         sides, sites, filteredSetups,
         selectedSide, setSelectedSide,
         selectedSite, setSelectedSite,
-    } = useSetupFilters(selectedAgent, mapSetups);
+    } = useSetupFilters(agent, mapSetups);
 
     const resetFilters = () => {
         setSelectedSide(ALL);
         setSelectedSite(ALL);
     };
-
 
     return (
         <div className="space-y-6 mt-10">

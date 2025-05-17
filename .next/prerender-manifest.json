@@ -55,7 +55,7 @@
         "x-next-revalidate-tag-token"
       ]
     },
-    "/maps": {
+    "/": {
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -67,10 +67,9 @@
           "value": "multipart/form-data;.*"
         }
       ],
-      "initialRevalidateSeconds": 3600,
-      "initialExpireSeconds": 31536000,
-      "srcRoute": "/maps",
-      "dataRoute": "/maps.rsc",
+      "initialRevalidateSeconds": false,
+      "srcRoute": "/",
+      "dataRoute": "/index.rsc",
       "allowHeader": [
         "host",
         "x-matched-path",
@@ -104,7 +103,7 @@
         "x-next-revalidate-tag-token"
       ]
     },
-    "/": {
+    "/maps": {
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -116,9 +115,10 @@
           "value": "multipart/form-data;.*"
         }
       ],
-      "initialRevalidateSeconds": false,
-      "srcRoute": "/",
-      "dataRoute": "/index.rsc",
+      "initialRevalidateSeconds": 3600,
+      "initialExpireSeconds": 31536000,
+      "srcRoute": "/maps",
+      "dataRoute": "/maps.rsc",
       "allowHeader": [
         "host",
         "x-matched-path",
@@ -132,8 +132,8 @@
   "dynamicRoutes": {},
   "notFoundRoutes": [],
   "preview": {
-    "previewModeId": "fa277a6f207480549469ca67d8ab5a03",
-    "previewModeSigningKey": "43537f6a9ff0cb90e304eac12d1a2e0a52f524010e903db1f3eeb76b8a8bea01",
-    "previewModeEncryptionKey": "c374e027afe1e13faa591b08e2beb5b39cc2a6a920a240624e8a0b01ad6f1e05"
+    "previewModeId": "0316c90b0d456473d8e029e8f5a00151",
+    "previewModeSigningKey": "a6a7fc722845ca2a94fc370a1a13e3b6178b1802fe407c9c02402362529473fd",
+    "previewModeEncryptionKey": "5333c168ce158b24d2fee959d9a2057f5b2019d620550167ed4d3ae6ad28ac68"
   }
 }

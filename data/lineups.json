@@ -56,6 +56,20 @@
           "from": "Lobby A",
           "landing": "Main A"
         }
+      },
+      {
+        "id": 5,
+        "site": "A",
+        "side": "Attaque",
+        "ability": "Recon Bolt",
+        "video": "https://www.youtube.com/watch?v=TjSBRGhFMc0",
+        "description": "Reveal A site",
+        "technique": {
+          "bounces": 0,
+          "charge": "3",
+          "from": "Lobby A",
+          "landing": "Site A"
+        }
       }
     ],
     "killjoy": [
@@ -126,6 +140,20 @@
           "from": "SITE A",
           "landing": "ORBE A",
           "jump": "Non"
+        }
+      },
+      {
+        "id": 2,
+        "site": "B",
+        "side": "Défense",
+        "ability": "Molly",
+        "video": "https://www.youtube.com/watch?v=hwcsGgdLkmQ",
+        "description": "Molly AntiPlant B Default",
+        "technique": {
+          "from": "CT",
+          "landing": "B default",
+          "jump": "Oui",
+          "Course": "Oui"
         }
       }
     ]

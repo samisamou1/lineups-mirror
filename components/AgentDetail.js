@@ -16,7 +16,7 @@ import MapPicker from "@/components/MapPicker";
 import Lineups2 from "@/components/Lineups2";
 import Setups2 from "@/components/Setups2";
 
-export default function AgentDetail({ agent, maps, agentLineups, agentSetups, Lineups }) {
+export default function AgentDetail({ agent, maps, agentLineups, agentSetups, Lineups, Setups }) {
     if (maps.length === 0) {
         return (
             <Notice type="error">
@@ -32,6 +32,7 @@ export default function AgentDetail({ agent, maps, agentLineups, agentSetups, Li
             agentLineups={agentLineups}
             agentSetups={agentSetups}
             Lineups={Lineups}
+            Setups={Setups}
         >
             <InnerAgentDetail />
 

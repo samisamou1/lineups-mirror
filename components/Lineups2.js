@@ -10,17 +10,8 @@ export default function Lineups2() {
     const { Lineups, selectedMap, agent } = useAgent();
     const ALL = "Tout";
 
-    const agentName = agent.displayName.toLowerCase();
-
-    console.log(selectedMap)
-    console.log(agentName)
-
     const mapLineups = Lineups[selectedMap.displayName.toLowerCase()];
 
-
-
-
-    console.log(mapLineups)
 
     const {
         sides, abilities, sites, filteredLineups,
@@ -35,7 +26,6 @@ export default function Lineups2() {
         setSelectedSite(ALL);
     };
 
-    console.log("sides", sides)
 
     return (
         <div className="space-y-6 mt-10">

@@ -1,19 +1,21 @@
 {
-  "fracture": {
-    "gekko": [
+  "ascent": {
+    "cypher": [
+      {
+        "id": 1,
+        "site": "A",
+        "side": "Défense",
+        "video": "https://www.youtube.com/watch?v=Kt_x-BCl0w8",
+        "description": "Setup défense A"
+      }
+    ],
+    "phoenix": [
       {
         "id": 1,
         "site": "B",
-        "side": "Attaque",
-        "ability": "Recon Bolt",
-        "video": "https://www.youtube.com/watch?v=z6oWkOcoi6U",
-        "description": "Flèche depuis le main B pour scanner site B.",
-        "technique": {
-          "bounces": 0,
-          "charge": "full",
-          "from": "main B",
-          "landing": "tree Site B"
-        }
+        "side": "Défense",
+        "video": "https://www.youtube.com/watch?v=YylLMsY62mM",
+        "description": "Setup Flash main B"
       }
     ]
   }

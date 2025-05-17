@@ -1,7 +1,7 @@
 "use server";
 
 import {getAgents, getValidMapsForAgent} from "@/lib/api/valorant";
-import {getLineupsByAgents, getSetupsByAgents, getLineups} from "@/lib/lineups";
+import {getLineupsByAgents, getSetupsByAgents, getLineups, getSetups} from "@/lib/lineups";
 import slugify from "slugify";
 import AgentDetail from "@/components/AgentDetail";
 
@@ -17,6 +17,7 @@ export default async function AgentDetailPage({ params }) {
     const agentLineups = await getLineupsByAgents(agent.displayName);
     const agentSetups = await getSetupsByAgents(agent.displayName);
     const Lineups = await getLineups();
+    const Setups = await getSetups();
 
     const maps = await getValidMapsForAgent(agent.displayName);
 
@@ -28,6 +29,7 @@ export default async function AgentDetailPage({ params }) {
             agentLineups={agentLineups}
             agentSetups={agentSetups}
             Lineups={Lineups}
+            Setups={Setups}
         />
     );
 }
