@@ -1,7 +1,7 @@
 {
   "/api/contribute/route": "/api/contribute",
-  "/_not-found/page": "/_not-found",
   "/favicon.ico/route": "/favicon.ico",
+  "/_not-found/page": "/_not-found",
   "/agents/page": "/agents",
   "/agents/[slug]/page": "/agents/[slug]",
   "/contribute/page": "/contribute",

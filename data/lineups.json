@@ -70,6 +70,20 @@
           "from": "Lobby A",
           "landing": "Site A"
         }
+      },
+      {
+        "id": 6,
+        "site": "A",
+        "side": "Attaque",
+        "ability": "Recon Bolt",
+        "video": "https://www.youtube.com/watch?v=N6GyAiq1dvE",
+        "description": "Reveal site A",
+        "technique": {
+          "bounces": 1,
+          "charge": "full",
+          "from": "Lobby A",
+          "landing": "Site A"
+        }
       }
     ],
     "killjoy": [

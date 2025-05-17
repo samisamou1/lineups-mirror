@@ -55,6 +55,31 @@
         "x-next-revalidate-tag-token"
       ]
     },
+    "/agents": {
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "Next-Action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        }
+      ],
+      "initialRevalidateSeconds": 3600,
+      "initialExpireSeconds": 31536000,
+      "srcRoute": "/agents",
+      "dataRoute": "/agents.rsc",
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
     "/contribute": {
       "experimentalBypassFor": [
         {
@@ -102,38 +127,13 @@
         "x-next-revalidated-tags",
         "x-next-revalidate-tag-token"
       ]
-    },
-    "/agents": {
-      "experimentalBypassFor": [
-        {
-          "type": "header",
-          "key": "Next-Action"
-        },
-        {
-          "type": "header",
-          "key": "content-type",
-          "value": "multipart/form-data;.*"
-        }
-      ],
-      "initialRevalidateSeconds": 3600,
-      "initialExpireSeconds": 31536000,
-      "srcRoute": "/agents",
-      "dataRoute": "/agents.rsc",
-      "allowHeader": [
-        "host",
-        "x-matched-path",
-        "x-prerender-revalidate",
-        "x-prerender-revalidate-if-generated",
-        "x-next-revalidated-tags",
-        "x-next-revalidate-tag-token"
-      ]
     }
   },
   "dynamicRoutes": {},
   "notFoundRoutes": [],
   "preview": {
-    "previewModeId": "72d778d8f77e16c5cadd45a85d90ac28",
-    "previewModeSigningKey": "e7d838303a6283150be6a27673f160e9e0b0197d17447c1583ccf717aa4372cf",
-    "previewModeEncryptionKey": "b6b3db41e595913bd82f95fa8ab81776a292791ea0ce18a6e0605589c4d91daf"
+    "previewModeId": "cd47ca9c8d20d5becc5336f9f557bc13",
+    "previewModeSigningKey": "7a9155e117849250eb9bf63bb1685e2ca14adabf4cc824e475879dba6f9fab5f",
+    "previewModeEncryptionKey": "50f9fecd50f901d4df67d5a03872bc8ee6de8e9bc40d91382208add34db2c885"
   }
 }
