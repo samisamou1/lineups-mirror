@@ -19,9 +19,9 @@ export default function InfoSetups() {
     return (
         <Fragment>
             <h3 className="text-2xl font-bold">
-                {setup.ability} – Site {setup.site}
+                {setup.description}
             </h3>
-            <p>{setup.description}</p>
+            <p className="text-sm text-gray-500">Site : {setup.site}</p>
             <p className="text-sm text-gray-500">Side : {setup.side}</p>
 
             {/* --- N’affiche la section « Technique » que si tech est un objet non vide --- */}

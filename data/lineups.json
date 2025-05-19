@@ -278,6 +278,44 @@
         "ability": "Ultimate",
         "video": "https://www.youtube.com/watch?v=HKG1CzQTzPA",
         "description": "Ulti kitchen & B site"
+      },
+      {
+        "id": 2,
+        "site": "A",
+        "side": "Attaque",
+        "ability": "Snake Bite",
+        "video": "https://www.youtube.com/watch?v=UuFAaowhQnc",
+        "description": "Post Plant A Top site"
+      },
+      {
+        "id": 3,
+        "site": "A",
+        "side": "Attaque",
+        "ability": "Snake Bite",
+        "video": "https://www.youtube.com/watch?v=7_T4Ok_vRiE",
+        "description": "Post Plant A Default"
+      },
+      {
+        "id": 4,
+        "site": "A",
+        "side": "Attaque",
+        "ability": "Poison Cloud",
+        "video": "https://www.youtube.com/watch?v=LexvkDO0sFs",
+        "description": "Smoke Rafters A",
+        "technique": {
+          "run": "Oui"
+        }
+      },
+      {
+        "id": 5,
+        "site": "A",
+        "side": "Attaque",
+        "ability": "Poison Cloud",
+        "video": "https://www.youtube.com/watch?v=VLpx6gfmQAQ",
+        "description": "Smoke Top Site A",
+        "technique": {
+          "jump": "Oui"
+        }
       }
     ],
     "sova": [
@@ -334,6 +372,24 @@
         "ability": "Poison Cloud",
         "video": "https://www.youtube.com/watch?v=YXJ4ck9R0EI",
         "description": "One Way lamps A"
+      }
+    ]
+  },
+  "haven": {
+    "sova": [
+      {
+        "id": 1,
+        "site": "A",
+        "side": "Défense",
+        "ability": "Shock Dart",
+        "video": "https://www.youtube.com/watch?v=A-ipoikEEVg",
+        "description": "Anti trappe cypher sur Jardin A",
+        "technique": {
+          "bounces": 2,
+          "charge": "full",
+          "from": "Site A",
+          "landing": "Jardin A"
+        }
       }
     ]
   }

@@ -1,7 +1,7 @@
 {
+  "/_not-found/page": "app/_not-found/page.js",
   "/api/contribute/route": "app/api/contribute/route.js",
   "/favicon.ico/route": "app/favicon.ico/route.js",
-  "/_not-found/page": "app/_not-found/page.js",
   "/agents/page": "app/agents/page.js",
   "/agents/[slug]/page": "app/agents/[slug]/page.js",
   "/contribute/page": "app/contribute/page.js",
