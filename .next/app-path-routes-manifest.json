@@ -1,11 +1,13 @@
 {
   "/_not-found/page": "/_not-found",
   "/api/contribute/route": "/api/contribute",
+  "/secret-admin-x9jK/api/route": "/secret-admin-x9jK/api",
   "/favicon.ico/route": "/favicon.ico",
-  "/agents/page": "/agents",
   "/agents/[slug]/page": "/agents/[slug]",
   "/contribute/page": "/contribute",
+  "/agents/page": "/agents",
   "/maps/page": "/maps",
   "/page": "/",
+  "/secret-admin-x9jK/page": "/secret-admin-x9jK",
   "/maps/[slug]/page": "/maps/[slug]"
 }

@@ -20,7 +20,8 @@
     "react-icons": "^5.5.0",
     "react-tabs": "^6.1.0",
     "slugify": "^1.6.6",
-    "tailwind-merge": "^3.3.0"
+    "tailwind-merge": "^3.3.0",
+    "zod": "^3.25.7"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",

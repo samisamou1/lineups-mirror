@@ -5,8 +5,6 @@ export async function POST(req) {
     try {
         const { videos, message } = await req.json();
 
-        console.log(message)
-
         // ⚠️ Assurez-vous que ces vars existent
         const transporter = nodemailer.createTransport({
             host: process.env.SMTP_HOST,

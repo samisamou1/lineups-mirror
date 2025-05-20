@@ -43,9 +43,6 @@ export default function AgentPicker({type}) {
 
     }, [agents, mapLineups, mapSetups, selectedRole, type]);
 
-    console.log(filtered)
-
-
     return (
         <Fragment>
             {selectedAgent ? (

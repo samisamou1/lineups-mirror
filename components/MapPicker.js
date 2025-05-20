@@ -13,8 +13,6 @@ import {forEach} from "lodash";
 export default function MapPicker({type}) {
     const { agent, maps, agentLineups, agentSetups, selectedMap, setSelectedMap } = useAgent();
 
-    console.log(agent)
-
     const filtered = useMemo(() => {
 
         const sorted = maps.sort((a, b) =>

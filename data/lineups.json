@@ -251,6 +251,20 @@
           "landing": "A site"
         }
       }
+    ],
+    "sage": [
+      {
+        "id": 1,
+        "site": "B",
+        "side": "Attaque",
+        "ability": "Slow Orb",
+        "video": "https://www.youtube.com/watch?v=t6kSZ_39kIA",
+        "description": "Slow Rafters B",
+        "technique": {
+          "from": "B Lobby",
+          "landing": "B rafters"
+        }
+      }
     ]
   },
   "pearl": {
@@ -390,6 +404,118 @@
           "from": "Site A",
           "landing": "Jardin A"
         }
+      },
+      {
+        "id": 2,
+        "site": "C",
+        "side": "Attaque",
+        "ability": "Recon Bolt",
+        "video": "https://www.youtube.com/watch?v=U7j3JAjOfts",
+        "description": "Reveal C site",
+        "technique": {
+          "bounces": 0,
+          "charge": "2",
+          "from": "Lobby C",
+          "landing": "Site C"
+        }
+      },
+      {
+        "site": "C",
+        "side": "Attaque",
+        "ability": "Recon Bolt",
+        "video": "https://www.youtube.com/watch?v=ZGyZIaauadw",
+        "description": "Reveal Long A",
+        "techniqueFields": [
+          {
+            "key": "bounces",
+            "value": "0"
+          },
+          {
+            "key": "charge",
+            "value": "2"
+          },
+          {
+            "key": "from",
+            "value": "Garden A"
+          },
+          {
+            "key": "landing",
+            "value": "Long A"
+          }
+        ],
+        "technique": {
+          "bounces": 0,
+          "charge": 2,
+          "from": "Garden A",
+          "landing": "Long A"
+        },
+        "id": 7
+      },
+      {
+        "site": "C",
+        "side": "Attaque",
+        "ability": "Shock Dart",
+        "video": "https://www.youtube.com/watch?v=_fO3LgShmbY",
+        "description": "Anti Trappe Cypher site C",
+        "techniqueFields": [
+          {
+            "key": "bounces",
+            "value": "1"
+          },
+          {
+            "key": "charge",
+            "value": "2"
+          }
+        ],
+        "technique": {
+          "bounces": 1,
+          "charge": 2
+        },
+        "id": 8
+      },
+      {
+        "site": "C",
+        "side": "Défense",
+        "ability": "\tRecon Bolt",
+        "video": "https://www.youtube.com/watch?v=M7mDZc1sfRs",
+        "description": "Retake C",
+        "techniqueFields": [
+          {
+            "key": "bounces",
+            "value": "1"
+          },
+          {
+            "key": "charge",
+            "value": "3"
+          }
+        ],
+        "technique": {
+          "bounces": 1,
+          "charge": 3
+        },
+        "id": 9
+      },
+      {
+        "site": "B",
+        "side": "Attaque",
+        "ability": "\tRecon Bolt",
+        "video": "https://www.youtube.com/watch?v=sYBdikZOw4k",
+        "description": "Reveal B",
+        "techniqueFields": [
+          {
+            "key": "bounces",
+            "value": "2"
+          },
+          {
+            "key": "charge",
+            "value": "3"
+          }
+        ],
+        "technique": {
+          "bounces": 2,
+          "charge": 3
+        },
+        "id": 10
       }
     ]
   }
