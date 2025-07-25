@@ -1,13 +1,13 @@
 {
+  "/_not-found/page": "/_not-found",
   "/api/contribute/route": "/api/contribute",
   "/favicon.ico/route": "/favicon.ico",
-  "/_not-found/page": "/_not-found",
   "/secret-admin-x9jK/api/route": "/secret-admin-x9jK/api",
   "/agents/[slug]/page": "/agents/[slug]",
-  "/page": "/",
-  "/maps/page": "/maps",
-  "/secret-admin-x9jK/page": "/secret-admin-x9jK",
-  "/contribute/page": "/contribute",
   "/agents/page": "/agents",
+  "/contribute/page": "/contribute",
+  "/maps/page": "/maps",
+  "/page": "/",
+  "/secret-admin-x9jK/page": "/secret-admin-x9jK",
   "/maps/[slug]/page": "/maps/[slug]"
 }
