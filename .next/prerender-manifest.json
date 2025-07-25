@@ -30,6 +30,56 @@
         "x-next-revalidate-tag-token"
       ]
     },
+    "/agents": {
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "Next-Action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        }
+      ],
+      "initialRevalidateSeconds": 3600,
+      "initialExpireSeconds": 31536000,
+      "srcRoute": "/agents",
+      "dataRoute": "/agents.rsc",
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
+    "/maps": {
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "Next-Action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        }
+      ],
+      "initialRevalidateSeconds": 3600,
+      "initialExpireSeconds": 31536000,
+      "srcRoute": "/maps",
+      "dataRoute": "/maps.rsc",
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
     "/secret-admin-x9jK": {
       "experimentalBypassFor": [
         {
@@ -106,8 +156,8 @@
   "dynamicRoutes": {},
   "notFoundRoutes": [],
   "preview": {
-    "previewModeId": "cd853405024de301d6d99dd58b8bf4e7",
-    "previewModeSigningKey": "abba4b2544944636e61d1e1f1827e32a113ab1ab8745de395e1c8308c538f039",
-    "previewModeEncryptionKey": "aaa4fe806efc9ce4a6971fef58531661ef045d5f5aae5fafece40c94ac68042d"
+    "previewModeId": "4722fa229713fe8b4dfdeeb1e86f897a",
+    "previewModeSigningKey": "e8a56e78075191642e4ffed40941243270376a3f1713701510f884ece8ee70d1",
+    "previewModeEncryptionKey": "f13ce9255a2282da79f472ab1c8a7038c16cf1ede142a264eee205a07064317a"
   }
 }

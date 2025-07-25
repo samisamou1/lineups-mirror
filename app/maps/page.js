@@ -1,4 +1,4 @@
-export const dynamic = 'force-dynamic'
+"use server";
 
 import {getCompetitiveMaps} from "@/lib/api/valorant";
 import {getLineupsByMap, getSetupsByMap} from "@/lib/lineups";
