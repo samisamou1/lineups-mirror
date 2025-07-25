@@ -518,5 +518,24 @@
         "id": 10
       }
     ]
+  },
+  "corrode": {
+    "chamber": [
+      {
+        "site": "A",
+        "side": "Défense",
+        "ability": "test",
+        "video": "https://www.youtube.com/watch?v=rXjJ46zoQrM&ab_channel=CrossFitTraining",
+        "description": "test",
+        "techniqueFields": [
+          {
+            "key": "",
+            "value": ""
+          }
+        ],
+        "technique": {},
+        "id": 11
+      }
+    ]
   }
 }
