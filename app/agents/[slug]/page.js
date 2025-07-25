@@ -14,10 +14,20 @@ export default async function AgentDetailPage({ params }) {
     );
 
 
-    const agentLineups = await getLineupsByAgents(agent.displayName);
     const agentSetups = await getSetupsByAgents(agent.displayName);
-    const Lineups = await getLineups();
     const Setups = await getSetups();
+
+    const baseUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') || 'http://localhost:3000'
+    const res = await fetch(`${baseUrl}/api/lineups`, { cache: 'no-store' })
+    const allLineups = await res.json()
+
+    const agentSlug = slugify(agent.displayName, { lower: true, strict: true })
+
+    const agentLineups = Object.entries(allLineups).flatMap(([map, agents]) =>
+        agents?.[agentSlug]?.length ? [{ map, lineups: agents[agentSlug] }] : []
+    )
+
+    const Lineups = allLineups
 
     const maps = await getValidMapsForAgent(agent.displayName);
 

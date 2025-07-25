@@ -520,6 +520,22 @@
     ]
   },
   "corrode": {
-    "chamber": []
+    "chamber": [
+      {
+        "site": "fe",
+        "side": "fef",
+        "ability": "ef",
+        "video": "https://jejje.fe",
+        "description": "efef",
+        "techniqueFields": [
+          {
+            "key": "",
+            "value": ""
+          }
+        ],
+        "technique": {},
+        "id": 11
+      }
+    ]
   }
 }

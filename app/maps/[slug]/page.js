@@ -13,7 +13,13 @@ export default async function MapDetailPage({ params }) {
         slugify(m.displayName, { lower: true, strict: true }) === slug
     );
 
-    const mapLineups = await getLineupsByMap(map.displayName);
+    const baseUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') || 'http://localhost:3000'
+    const res = await fetch(`${baseUrl}/api/lineups`, { cache: 'no-store' })
+    const allLineups = await res.json()
+
+    const mapSlug = slugify(map.displayName, { lower: true, strict: true })
+    const mapLineups = allLineups?.[mapSlug] || {}
+
     const mapSetups = await getSetupsByMap(map.displayName);
 
     const agents = await getValidAgentsForMap(map.displayName);
