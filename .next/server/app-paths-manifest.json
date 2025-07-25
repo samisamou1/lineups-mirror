@@ -3,11 +3,11 @@
   "/api/contribute/route": "app/api/contribute/route.js",
   "/favicon.ico/route": "app/favicon.ico/route.js",
   "/secret-admin-x9jK/api/route": "app/secret-admin-x9jK/api/route.js",
-  "/agents/[slug]/page": "app/agents/[slug]/page.js",
-  "/agents/page": "app/agents/page.js",
   "/contribute/page": "app/contribute/page.js",
-  "/maps/page": "app/maps/page.js",
   "/page": "app/page.js",
   "/secret-admin-x9jK/page": "app/secret-admin-x9jK/page.js",
+  "/agents/[slug]/page": "app/agents/[slug]/page.js",
+  "/agents/page": "app/agents/page.js",
+  "/maps/page": "app/maps/page.js",
   "/maps/[slug]/page": "app/maps/[slug]/page.js"
 }

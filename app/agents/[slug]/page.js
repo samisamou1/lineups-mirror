@@ -1,4 +1,5 @@
-"use server";
+export const dynamic = 'force-dynamic'
+
 
 import {getAgents, getValidMapsForAgent} from "@/lib/api/valorant";
 import {getLineupsByAgents, getSetupsByAgents, getLineups, getSetups} from "@/lib/lineups";
