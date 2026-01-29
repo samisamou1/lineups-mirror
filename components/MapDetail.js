@@ -9,10 +9,9 @@ import Lineups from "@/components/Lineups";
 
 import { Tabs, TabList, Tab, TabPanel } from "react-tabs";
 import "react-tabs/style/react-tabs.css";
-import Setups from "@/components/Setups";
 import PageHeader from "@/components/common/PageHeader";
 
-export default function MapDetail({ map, agents, mapLineups, mapSetups }) {
+export default function MapDetail({ map, agents, mapLineups }) {
     if (agents.length === 0) {
         return (
             <Notice type="error">
@@ -26,7 +25,6 @@ export default function MapDetail({ map, agents, mapLineups, mapSetups }) {
             agents={agents}
             map={map}
             mapLineups={mapLineups}
-            mapSetups={mapSetups}
         >
             <InnerMapDetail />
         </MapProvider>
@@ -34,10 +32,7 @@ export default function MapDetail({ map, agents, mapLineups, mapSetups }) {
 }
 
 function InnerMapDetail() {
-    const { map, mapLineups, mapSetups, selectedAgent, setSelectedAgent } = useMap();
-
-    const defaultTabIndex =
-        Object.keys(mapLineups).length === 0 && Object.keys(mapSetups).length > 0 ? 1 : 0;
+    const { map, mapLineups, selectedAgent, setSelectedAgent } = useMap();
 
     const {image, alt, title, stylesH1, style} = extracted(selectedAgent, map);
 
@@ -50,32 +45,8 @@ function InnerMapDetail() {
                 sm:min-h-[calc(100vh-60px-192px-52px)]
                 md:min-h-[calc(100vh-60px-248px-52px)]"
             >
-                    <Tabs
-                        defaultIndex={defaultTabIndex}
-                        onSelect={() => {
-                            setSelectedAgent(null);
-                        }}
-                    >
-                        <TabList className="flex justify-center bg-gradient-to-r from-gray-50 to-gray-100 p-1 rounded-full mb-6 gap-6">
-                            {["Lineups", "Setups"].map((label) => (
-                                <Tab key={label}
-                                     className="px-6 py-2 text-sm font-semibold text-gray-600 rounded-full hover:text-gray-800 transition-colors cursor-pointer"
-                                     selectedClassName="bg-white text-blue-600 shadow-md"
-                                >
-                                    {label}
-                                </Tab>
-                            ))}
-                        </TabList>
-
-                        <TabPanel>
-                            <AgentPicker type="lineups" />
-                            <SelectedAgentLineups />
-                        </TabPanel>
-                        <TabPanel>
-                            <AgentPicker type="setups" />
-                            <SelectedAgentSetups />
-                        </TabPanel>
-                    </Tabs>
+                    <AgentPicker type="lineups" />
+                    <SelectedAgentLineups />
 
             </main>
         </Fragment>
@@ -90,17 +61,6 @@ function SelectedAgentLineups() {
     return (
         <Suspense fallback={<Loader text="Chargement des lineups..." />}>
             <Lineups key={selectedAgent.uuid} />
-        </Suspense>
-    );
-}
-
-function SelectedAgentSetups() {
-    const { selectedAgent } = useMap();
-    if (!selectedAgent) return null;
-
-    return (
-        <Suspense fallback={<Loader text="Chargement des setups..." />}>
-            <Setups key={selectedAgent.uuid} />
         </Suspense>
     );
 }

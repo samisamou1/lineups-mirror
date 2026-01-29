@@ -18,7 +18,7 @@ export default function InfoLineups() {
 
     return (
         <Fragment>
-            <h3 className="text-2xl font-bold">
+            <h3 className="text-2xl font-bold">#{lineup.id} <br/>
                 {lineup.ability} – Site {lineup.site}
             </h3>
             <p>{lineup.description}</p>

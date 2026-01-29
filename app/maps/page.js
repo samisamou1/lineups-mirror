@@ -1,7 +1,7 @@
 "use server";
 
 import {getCompetitiveMaps} from "@/lib/api/valorant";
-import {getLineupsByMap, getSetupsByMap} from "@/lib/lineups";
+import {getLineupsByMap} from "@/lib/lineups";
 import Maps from "@/components/Maps";
 import slugify from "slugify";
 
@@ -16,13 +16,11 @@ export default async function Page() {
     const mapsWithLineups = await Promise.all(
         maps.map(async (map) => {
             const mapSlug = slugify(map.displayName, { lower: true, strict: true })
-            const mapLineups = allLineups?.[mapSlug] || {}
-
-            const mapSetups = await getSetupsByMap(map.displayName);
+            const mapLineups = allLineups?.[mapSlug] || []
 
             return {
                 ...map,
-                isEmpty: mapLineups.length === 0 && mapSetups.length === 0,
+                isEmpty: mapLineups.length === 0,
             };
         })
     );

@@ -33,7 +33,7 @@ export default function AgentList({ agent, onSelect }) {
             ) : isSelectMode ? (
                 <AgentCard agent={agent} />
             ) : (
-                <Link href={`/agents/${slug}`} className="block h-full w-full">
+                <Link href={`/maps`} className="block h-full w-full">
                     <AgentCard agent={agent} />
                 </Link>
             )}
