@@ -1,0 +1,10 @@
+RewriteEngine On
+
+# Force HTTPS
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Protect sensitive files
+<FilesMatch "^(\.env|\.env\.local|package\.json|package-lock\.json|yarn\.lock|pnpm-lock\.yaml|server\.js|next\.config\..*|\.git)">
+  Require all denied
+</FilesMatch>
