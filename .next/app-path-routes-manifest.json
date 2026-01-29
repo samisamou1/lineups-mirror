@@ -3,12 +3,12 @@
   "/api/contribute/route": "/api/contribute",
   "/favicon.ico/route": "/favicon.ico",
   "/api/lineups/route": "/api/lineups",
-  "/secret-admin-x9jK/api/route": "/secret-admin-x9jK/api",
   "/agents/[slug]/page": "/agents/[slug]",
   "/agents/page": "/agents",
-  "/maps/page": "/maps",
   "/contribute/page": "/contribute",
+  "/maps/page": "/maps",
   "/page": "/",
   "/secret-admin-x9jK/page": "/secret-admin-x9jK",
+  "/secret-admin-x9jK/api/route": "/secret-admin-x9jK/api",
   "/maps/[slug]/page": "/maps/[slug]"
 }
